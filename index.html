@@ -952,7 +952,7 @@
       measurementId: "G-Q0KTQHE2XT"
     };
 
-    const PROD_URL = 'https://resplendent-belekoy-85029f.netlify.app/';
+    const PROD_URL = 'https://raquelf95.github.io/HOMEapp/';
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -2039,7 +2039,7 @@
       const code = Math.random().toString(36).slice(2, 8).toUpperCase();
       const link = `${PROD_URL}?invite=${code}`;
       const msg = `Únete a mi familia "${state.name || 'HOME'}" en HOME:\n${link}\nCódigo: ${code}`;
-      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+     const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       const waTab = window.open('', '_blank');
 
       try {
