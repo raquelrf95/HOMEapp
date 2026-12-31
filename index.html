@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FDFBF7" />
+  <title>HOME</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FDFBF7;
+      --card: #FFFFFF;
+      --sage: #A8D5BA;
+      --sage-soft: #E9F5EE;
+      --lavender: #C7CEEA;
+      --lavender-soft: #EFF1FA;
+      --peach: #FFD8BE;
+      --peach-soft: #FFF3EB;
+      --sky: #BDE0FE;
+      --sky-soft: #EEF6FF;
+      --rose: #F6C6D0;
+      --rose-soft: #FDF0F3;
+      --butter: #FCE8A6;
+      --butter-soft: #FEF9E7;
+      --ink: #3A3D45;
+      --muted: #7C818C;
+      --border: #EAE6DF;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 300;
+      letter-spacing: -0.25px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 12px 28px;
+    }
+
+    .secondary { font-weight: 200; color: var(--muted); font-size: 12px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .hidden { display: none !important; }
+
+    /* Pantalla de acceso / onboarding / tutorial */
+    .gate-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .gate-card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 18px;
+      box-shadow: 0 8px 30px rgba(58, 61, 69, 0.05);
+    }
+    .brand-logo {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      margin-bottom: 4px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      margin: 14px 0 12px;
+    }
+    .auth-tabs button {
+      border: none;
+      background: none;
+      padding: 8px;
+      border-radius: 9px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .auth-tabs button.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .google-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 13.5px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .auth-error {
+      background: var(--rose-soft);
+      border: 1px solid var(--rose);
+      color: #8c2f44;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Tutorial visual */
+    .tut-visual {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 12px;
+      margin: 12px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 165px;
+    }
+    .tut-title { font-size: 17px; text-align: center; margin-bottom: 6px; }
+    .tut-desc { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.5; }
+    .tut-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin: 16px 0 14px;
+    }
+    .tut-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: all 0.2s ease;
+    }
+    .tut-dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--lavender);
+    }
+
+    /* Secciones desplegables y tarjetas */
+    .section-card, .panel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 13px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(58, 61, 69, 0.03);
+    }
+    .panel-card { padding: 14px; }
+    .panel-title { font-size: 15.5px; margin-bottom: 4px; }
+
+    .section-header {
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border-bottom: 1px solid #F2EFE9;
+      user-select: none;
+    }
+    .section-card.collapsed .section-header { border-bottom: none; }
+    .section-card.collapsed .section-body { display: none; }
+    .section-card.collapsed .chevron { transform: rotate(-90deg); }
+    .section-title-wrap { display: flex; align-items: center; gap: 8px; font-size: 15px; flex: 1; cursor: pointer; }
+    .section-actions { display: flex; align-items: center; gap: 6px; }
+    .section-body { padding: 10px 12px 12px; }
+
+    .filter-bar {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .filter-bar.open { display: block; }
+
+    .icon-btn {
+      width: 29px; height: 29px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--cream);
+      color: var(--ink); display: flex; align-items: center;
+      justify-content: center; font-size: 13px; cursor: pointer; flex-shrink: 0;
+    }
+    .chevron { transition: transform 0.2s ease; font-size: 13px; color: var(--muted); cursor: pointer; padding: 4px; }
+
+    /* Tareas sueltas con el color del bloque */
+    .task-pill-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 11px 12px; margin: 6px 0;
+      border-radius: 14px; border: 1px solid var(--border); cursor: pointer;
+    }
+    .task-pill-row.lavender { background: var(--lavender-soft); border-color: var(--lavender); }
+    .task-pill-row.sage { background: var(--sage-soft); border-color: var(--sage); }
+    .task-pill-row.peach { background: var(--peach-soft); border-color: var(--peach); }
+    .task-pill-row.sky { background: var(--sky-soft); border-color: var(--sky); }
+    .task-pill-row.rose { background: var(--rose-soft); border-color: var(--rose); }
+    .task-pill-row.butter { background: var(--butter-soft); border-color: var(--butter); }
+    .task-pill-main { flex: 1; min-width: 0; }
+    .task-name { font-size: 14.5px; color: var(--ink); }
+    .task-sub { font-size: 11.5px; font-weight: 200; color: var(--muted); margin-top: 2px; }
+
+    .due-badge {
+      font-size: 10.5px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.85); border: 1px solid var(--border);
+      color: var(--ink); white-space: nowrap;
+    }
+    .empty-msg { text-align: center; padding: 16px 10px; color: var(--muted); font-size: 13px; }
+
+    /* Bloques en vista "Por bloques" */
+    .block-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
+    .block-header { padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+    .block-header.lavender { background: var(--lavender-soft); border-bottom: 1px solid var(--lavender); }
+    .block-header.sage { background: var(--sage-soft); border-bottom: 1px solid var(--sage); }
+    .block-header.peach { background: var(--peach-soft); border-bottom: 1px solid var(--peach); }
+    .block-header.sky { background: var(--sky-soft); border-bottom: 1px solid var(--sky); }
+    .block-header.rose { background: var(--rose-soft); border-bottom: 1px solid var(--rose); }
+    .block-header.butter { background: var(--butter-soft); border-bottom: 1px solid var(--butter); }
+    .block-card.collapsed .block-body { display: none; }
+    .block-card.collapsed .block-header { border-bottom: none; }
+    .block-body { padding: 6px 10px 8px; }
+
+    /* Botones e inputs */
+    .btn-add {
+      width: 100%; padding: 13px; border-radius: var(--radius);
+      border: 1px dashed var(--lavender); background: var(--lavender-soft);
+      color: var(--ink); font-size: 14.5px; cursor: pointer; margin-top: 4px;
+    }
+    .btn-soft {
+      padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--ink); font-size: 13px; cursor: pointer;
+    }
+    .btn-soft.sm { padding: 5px 9px; font-size: 11.5px; border-radius: 9px; }
+    .btn-soft.primary { background: var(--sage-soft); border-color: var(--sage); color: #264A34; }
+    .btn-soft.lavender { background: #DCE1F7; border-color: #AEB8E6; color: #2D3240; }
+    .btn-soft.danger { background: var(--rose-soft); border-color: var(--rose); color: #8c2f44; }
+
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F3F0EA; }
+    .row-between:last-child { border-bottom: none; }
+    .label-sm { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; margin-top: 6px; }
+    .input-field, .textarea-field, .select-field {
+      width: 100%; padding: 9px 11px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--cream);
+      color: var(--ink); font-size: 13.5px; outline: none; margin-bottom: 8px;
+    }
+    .textarea-field { min-height: 62px; resize: vertical; }
+    .color-grid { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .color-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; }
+    .color-dot.selected { border-color: var(--ink); transform: scale(1.08); }
+    .color-custom-btn {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1px dashed var(--muted); background: var(--cream);
+      color: var(--ink); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; cursor: pointer; position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .color-custom-btn input[type="color"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .day-pill { width: 33px; height: 33px; border-radius: 50%; border: 1px solid var(--border); background: #fff; color: var(--ink); font-size: 12px; cursor: pointer; }
+    .day-pill.selected { background: var(--lavender); border-color: #9FA8DA; color: #262A36; }
+
+    /* Programaciones */
+    .chain-card {
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 12px; margin-bottom: 8px;
+    }
+    .chain-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; }
+    .chain-step { background: #fff; border: 1px solid var(--border); padding: 3px 9px; border-radius: 999px; cursor: pointer; }
+
+    /* Calendario */
+    .cal-topbar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .cal-seg { display: flex; background: var(--cream); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .cal-seg button { background: none; border: none; padding: 5px 9px; font-size: 11.5px; color: var(--muted); cursor: pointer; }
+    .cal-seg button.active { background: var(--lavender-soft); color: var(--ink); }
+    .cal-weekdays, .cal-month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .cal-weekdays div { text-align: center; font-size: 11px; color: var(--muted); padding-bottom: 4px; }
+    .cal-cell {
+      min-height: 70px; background: var(--cream); border: 1px solid #EFECE6;
+      border-radius: 9px; padding: 3px; display: flex; flex-direction: column; gap: 2px; cursor: pointer;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell.today { background: var(--lavender-soft); border-color: var(--lavender); }
+    .cal-cell-num { font-size: 11px; text-align: center; color: var(--ink); margin-bottom: 1px; }
+    .cal-ev {
+      font-size: 9.5px; padding: 1px 4px; border-radius: 4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #2D3240;
+    }
+    .cal-hour-row {
+      display: grid; grid-template-columns: 44px 1fr; border-bottom: 1px solid #F1EFE9; min-height: 36px; align-items: center;
+    }
+    .cal-hour-label { font-size: 10.5px; color: var(--muted); }
+    .cal-hour-events { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0; }
+    .cal-year-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cal-mini-month { background: var(--cream); border: 1px solid var(--border); border-radius: 10px; padding: 7px; text-align: center; cursor: pointer; }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      font-size: 11.5px; padding-top: 8px; border-top: 1px solid #F2EFE9; margin-top: 8px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 4px; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Historial y estadísticas */
+    .stat-bar-wrap { margin-top: 6px; margin-bottom: 10px; }
+    .stat-bar-bg { height: 10px; border-radius: 999px; background: #F1EFEA; overflow: hidden; margin-top: 4px; }
+    .stat-bar-fill { height: 100%; border-radius: 999px; }
+    .kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .kpi-box { background: var(--cream); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    .kpi-num { font-size: 23px; color: var(--ink); }
+
+    /* Familia en Ajustes */
+    .member-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid #F3F0EA; }
+    .member-row:last-child { border-bottom: none; }
+    .member-info { display: flex; align-items: center; gap: 10px; }
+    .member-avatar {
+      width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--border); overflow: hidden; flex-shrink: 0;
+    }
+    .member-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .invite-code-box {
+      background: var(--lavender-soft);
+      border: 1px dashed var(--lavender);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-size: 16px;
+      letter-spacing: normal;
+      margin-bottom: 8px;
+      display: none;
+    }
+
+    /* Desplegable de notificaciones */
+    .notif-accordion-btn {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      background: var(--cream); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-size: 13px; color: var(--ink); cursor: pointer; margin-top: 8px;
+    }
+    .notif-panel { display: none; padding: 10px 4px 2px; }
+    .notif-panel.open { display: block; }
+    .notif-check-row {
+      display: flex; align-items: center; gap: 9px; padding: 7px 0;
+      border-bottom: 1px solid #F3F0EA; font-size: 13px;
+    }
+    .notif-check-row:last-of-type { border-bottom: none; }
+
+    /* Botones finales sueltos en Ajustes */
+    .settings-bottom-actions {
+      display: flex; flex-direction: column; gap: 10px; margin-top: 6px;
+    }
+
+    /* Barra inferior unificada con SVGs monocromáticos */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.97); border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around; padding: 8px 2px 12px; backdrop-filter: blur(8px); z-index: 50;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 10px; cursor: pointer; padding: 5px 7px; border-radius: 12px; min-width: 60px;
+    }
+    .nav-btn.active { color: var(--ink); background: var(--lavender-soft); }
+    .nav-svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Modales */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(58,61,69,0.28); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card); width: 100%; max-width: 520px; max-height: 88vh;
+      overflow-y: auto; border-radius: 22px 22px 0 0; padding: 18px 16px 24px; border-top: 1px solid var(--border);
+    }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 12px; }
+    .badge { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.85); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA 0: CARGANDO -->
+  <div id="loadingScreen" class="gate-screen">
+    <div style="text-align:center;">
+      <div class="brand-logo">HOME</div>
+      <p class="secondary">Cargando tu espacio...</p>
+    </div>
+  </div>
+
+  <!-- PANTALLA 1: LOGIN / REGISTRO -->
+  <div id="authScreen" class="gate-screen hidden">
+    <div class="gate-card">
+      <div class="brand-logo">HOME</div>
+      <p class="secondary" style="text-align:center;">Organiza tu casa a tu ritmo o en familia.</p>
+
+      <div id="inviteBannerAuth" class="secondary hidden" style="margin-top:12px; background:var(--sage-soft); border:1px solid var(--sage); padding:8px 10px; border-radius:12px; text-align:center; color:#264A34;">
+        Tienes una invitación para unirte a una familia. Inicia sesión o crea tu cuenta para aceptarla.
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="active">Iniciar sesión</button>
+        <button type="button" id="tabRegister">Crear cuenta</button>
+      </div>
+
+      <label class="label-sm" style="margin-top:0;">Correo electrónico</label>
+      <input class="input-field" id="authEmail" type="email" placeholder="tu@correo.com" autocomplete="email" />
+      <label class="label-sm">Contraseña</label>
+      <input class="input-field" id="authPass" type="password" placeholder="Mínimo 6 caracteres" autocomplete="current-password" />
+
+      <button class="btn-soft primary" id="authSubmitBtn" type="button" style="width:100%; margin-top:4px;">Entrar</button>
+      <div class="auth-error" id="authError"></div>
+
+      <div class="divider">o continúa con</div>
+      <button class="google-btn" id="googleSignInBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span>Continuar con Google</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PANTALLA 2: TUTORIAL VISUAL -->
+  <div id="tutorialScreen" class="gate-screen hidden">
+    <div class="gate-card">
+      <div class="brand-logo" style="font-size:20px;">HOME</div>
+      <div class="tut-visual" id="tutVisual"></div>
+      <div class="tut-title" id="tutTitle"></div>
+      <div class="tut-desc" id="tutDesc"></div>
+      <div class="tut-dots" id="tutDots"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-soft" id="tutSkipBtn" type="button" style="flex:1;">Saltar</button>
+        <button class="btn-soft primary" id="tutNextBtn" type="button" style="flex:2;">Siguiente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANTALLA 3: ACEPTAR INVITACIÓN (solo si entra con ?invite=...) -->
+  <div id="onboardingScreen" class="gate-screen hidden">
+    <div class="gate-card">
+      <div class="brand-logo" style="font-size:20px;">Invitación</div>
+      <p class="secondary" style="text-align:center; margin-bottom:12px;">
+        Elige tu nombre de usuario (nickname). Solo tú podrás cambiarlo más adelante.
+      </p>
+
+      <label class="label-sm" style="margin-top:0;">Tu nickname</label>
+      <input class="input-field" id="onbNickname" type="text" placeholder="Ej. Raquel, Kevin..." maxlength="24" />
+
+      <div id="onbInviteAcceptBox" style="background:var(--sage-soft); border:1px solid var(--sage); border-radius:14px; padding:12px; margin:10px 0;">
+        <div style="font-size:13.5px; margin-bottom:4px;">Invitación encontrada</div>
+        <p class="secondary" id="onbInviteText" style="margin-bottom:8px;">Te han invitado a unirte a una familia.</p>
+        <button class="btn-soft primary" id="onbAcceptInviteBtn" type="button" style="width:100%;">Aceptar y unirme</button>
+      </div>
+
+      <button class="btn-soft" id="onbStartSoloBtn" type="button" style="width:100%; margin-top:6px;">Entrar solo con mi usuario</button>
+      <div class="auth-error" id="onbError"></div>
+      <button class="btn-soft sm danger" id="onbLogoutBtn" type="button" style="width:100%; margin-top:12px;">Cerrar sesión</button>
+    </div>
+  </div>
+
+  <!-- APP PRINCIPAL -->
+  <div id="appShell" class="app-shell hidden">
+    <!-- 1. TAREAS -->
+    <main id="view-tareas" class="view active">
+      <div class="section-card" id="secPending">
+        <div class="section-header">
+          <div class="section-title-wrap" data-toggle="secPending"><span>Tareas pendientes</span></div>
+          <div class="section-actions">
+            <button class="icon-btn" id="togglePendingFilterBtn" type="button" title="Filtrar por antigüedad">⚲</button>
+            <span class="chevron" data-toggle="secPending">▾</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="filter-bar" id="pendingFilterBar">
+            <label class="label-sm" style="margin-top:0;">Mostrar por antigüedad</label>
+            <select class="select-field" id="pendingAgeFilter" style="margin-bottom:0;">
+              <option value="all">Todas las pendientes</option>
+              <option value="7">Sin hacer hace +1 semana</option>
+              <option value="14">Sin hacer hace +2 semanas</option>
+              <option value="30">Sin hacer hace +1 mes</option>
+            </select>
+          </div>
+          <div id="pendingList"></div>
+        </div>
+      </div>
+
+      <div class="section-card" id="secAllTasks">
+        <div class="section-header">
+          <div class="section-title-wrap" data-toggle="secAllTasks"><span>Tareas</span></div>
+          <div class="section-actions">
+            <button class="icon-btn" id="toggleTasksFilterBtn" type="button" title="Ordenar o buscar">⚲</button>
+            <span class="chevron" data-toggle="secAllTasks">▾</span>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="filter-bar" id="tasksFilterBar">
+            <label class="label-sm" style="margin-top:0;">Ordenar por</label>
+            <select class="select-field" id="tasksSortSelect">
+              <option value="usage">Más usadas (automático)</option>
+              <option value="blocks">Por bloques</option>
+              <option value="az">Nombre (A → Z)</option>
+            </select>
+            <label class="label-sm">Buscar tarea o bloque</label>
+            <input class="input-field" id="tasksSearchInput" type="text" placeholder="Escribe para buscar..." style="margin-bottom:0;" />
+          </div>
+          <div id="allTasksList"></div>
+        </div>
+      </div>
+
+      <div class="section-card collapsed" id="secScheduled">
+        <div class="section-header">
+          <div class="section-title-wrap" data-toggle="secScheduled"><span>Tareas programadas</span></div>
+          <div class="section-actions"><span class="chevron" data-toggle="secScheduled">▾</span></div>
+        </div>
+        <div class="section-body"><div id="scheduledList"></div></div>
+      </div>
+
+      <button class="btn-add" id="openChooserBtn" type="button">+ Añadir tarea o bloque</button>
+    </main>
+
+    <!-- 2. PROGRAMACIONES -->
+    <section id="view-programaciones" class="view">
+      <div class="panel-card">
+        <div class="panel-title">Ciclos inteligentes</div>
+        <p class="secondary" style="margin-bottom:10px;">
+          Tareas encadenadas: al guardar una en el calendario, te avisa automáticamente de la siguiente y se detiene sola al acabar la última.
+        </p>
+        <div id="progChainsContainer"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">Tareas programadas</div>
+        <p class="secondary" style="margin-bottom:10px;">
+          Resumen de todas tus tareas con periodicidad, ordenadas de la más próxima a la más lejana.
+        </p>
+        <div id="progPeriodicContainer"></div>
+      </div>
+    </section>
+
+    <!-- 3. CALENDARIO -->
+    <section id="view-calendario" class="view">
+      <div class="panel-card">
+        <div class="cal-topbar">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="icon-btn" id="calPrevBtn" type="button">‹</button>
+            <div class="panel-title" id="calTitleLabel" style="margin:0; font-size:15px;"></div>
+            <button class="icon-btn" id="calNextBtn" type="button">›</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="icon-btn" id="toggleCalFilterBtn" type="button" title="Filtros del calendario">⚲</button>
+            <div class="cal-seg" id="calViewSwitcher">
+              <button type="button" data-cview="day">Día</button>
+              <button type="button" data-cview="week">Sem</button>
+              <button type="button" data-cview="month" class="active">Mes</button>
+              <button type="button" data-cview="year">Año</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="calFilterBar">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div>
+              <label class="label-sm" style="margin-top:0;">Filtrar por miembro</label>
+              <select class="select-field" id="calMemberFilter" style="margin-bottom:0;"></select>
+            </div>
+            <div>
+              <label class="label-sm" style="margin-top:0;">Filtrar por tarea</label>
+              <select class="select-field" id="calTaskFilter" style="margin-bottom:0;"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="calViewContainer"></div>
+        <div class="legend-bar" id="calLegendBar"></div>
+      </div>
+    </section>
+
+    <!-- 4. HISTORIAL -->
+    <section id="view-historial" class="view">
+      <div class="panel-card">
+        <div class="panel-title">Historial y estadísticas</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+          <div>
+            <label class="label-sm" style="margin-top:0;">Periodo</label>
+            <select class="select-field" id="histPeriodFilter" style="margin-bottom:0;">
+              <option value="month">Este mes</option>
+              <option value="year">Este año</option>
+              <option value="all">Todo</option>
+            </select>
+          </div>
+          <div>
+            <label class="label-sm" style="margin-top:0;">Miembro</label>
+            <select class="select-field" id="histMemberFilter" style="margin-bottom:0;"></select>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
+          <div>
+            <label class="label-sm" style="margin-top:0;">Bloque</label>
+            <select class="select-field" id="histBlockFilter" style="margin-bottom:0;"></select>
+          </div>
+          <div>
+            <label class="label-sm" style="margin-top:0;">Tarea</label>
+            <select class="select-field" id="histTaskFilter" style="margin-bottom:0;"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="kpi-row">
+          <div class="kpi-box"><div class="kpi-num" id="histTotalCount">0</div><div class="secondary">Veces realizada</div></div>
+          <div class="kpi-box"><div class="kpi-num" id="histTopMember">—</div><div class="secondary">Más activo/a</div></div>
+        </div>
+        <div class="panel-title" style="font-size:14.5px; margin-bottom:6px;">Reparto por miembro</div>
+        <div id="histStatsBars"></div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title" style="font-size:14.5px; margin-bottom:6px;">Registros recientes</div>
+        <div id="histListContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. AJUSTES (ORDEN EXACTO SOLICITADO) -->
+    <section id="view-ajustes" class="view">
+      <!-- 1º Mi perfil -->
+      <div class="panel-card">
+        <div class="panel-title">Mi perfil</div>
+        <div style="display:flex; align-items:center; gap:12px; margin:8px 0 10px;">
+          <div class="member-avatar" id="myProfileAvatarPreview" style="width:48px; height:48px; font-size:17px;">?</div>
+          <div style="flex:1; min-width:0;">
+            <label class="label-sm" style="margin-top:0;">Tu foto de perfil</label>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <input type="file" id="myPhotoInput" accept="image/*" style="font-size:11.5px; max-width:190px;" />
+              <button class="btn-soft sm" id="removeMyPhotoBtn" type="button">Quitar</button>
+            </div>
+          </div>
+        </div>
+        <label class="label-sm">Tu nickname</label>
+        <input class="input-field" id="myNameInput" type="text" maxlength="24" />
+        <button class="btn-soft primary" id="saveMyProfileBtn" type="button" style="width:100%;">Guardar mi perfil</button>
+      </div>
+
+      <!-- 2º Colores del calendario -->
+      <div class="panel-card">
+        <div class="panel-title">Colores del calendario</div>
+        <label class="label-sm">Color de tareas pendientes</label>
+        <div class="color-grid" id="calPendingColors"></div>
+        <label class="label-sm">Color de tareas programadas</label>
+        <div class="color-grid" id="calScheduledColors"></div>
+      </div>
+
+      <!-- 3º Familia y miembros -->
+      <div class="panel-card">
+        <div class="panel-title">Familia y miembros</div>
+        <p class="secondary" style="margin-top:4px; margin-bottom:6px;">Crea tu familia e invita a quien quieras</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <button class="btn-soft primary" id="openCreateFamilyBtn" type="button" style="flex:1;">Crear familia</button>
+          <button class="btn-soft lavender" id="shareWhatsappBtn" type="button" style="flex:1; display:none;">Invitar por WhatsApp</button>
+        </div>
+        <div id="inviteCodeBox" class="invite-code-box"></div>
+        <p class="secondary" style="margin-bottom:8px;">Pulsa ✎ para elegir el color con el que ves a cada miembro en tu calendario</p>
+        <div id="familyListContainer"></div>
+      </div>
+
+      <!-- 4º Notificaciones -->
+      <div class="panel-card">
+        <div class="panel-title">Notificaciones</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          <button class="btn-soft primary" id="enableNotifBtn" type="button">Permitir notificaciones</button>
+        </div>
+        <p class="secondary" id="notifStatusText" style="margin-top:6px;">Estado: comprobando...</p>
+
+        <button type="button" class="notif-accordion-btn" id="toggleNotifPrefsBtn">
+          <span>Elegir qué notificaciones recibir</span>
+          <span id="notifPrefsChevron">▾</span>
+        </button>
+        <div class="notif-panel" id="notifPrefsPanel">
+          <label class="notif-check-row"><input type="checkbox" id="npMemberDone" /><span>Cuando un miembro complete una tarea</span></label>
+          <label class="notif-check-row"><input type="checkbox" id="npTaskPending" /><span>Cuando una tarea quede pendiente o caducada</span></label>
+          <label class="notif-check-row"><input type="checkbox" id="npScheduledActive" /><span>Cuando se active una tarea programada</span></label>
+          <label class="notif-check-row"><input type="checkbox" id="npCycleNext" /><span>Cuando toque el siguiente paso de un ciclo</span></label>
+          <label class="notif-check-row"><input type="checkbox" id="npMemberJoined" /><span>Cuando alguien se una a tu familia</span></label>
+
+          <label class="label-sm" style="margin-top:10px;">¿Dónde quieres recibir los avisos?</label>
+          <select class="select-field" id="notifChannelSelect">
+            <option value="bar">En la barra de tareas / navegador</option>
+            <option value="email">Por correo electrónico</option>
+            <option value="both">En ambas (barra de tareas y correo)</option>
+          </select>
+
+          <div id="notifEmailWrap" class="hidden">
+            <label class="label-sm" style="margin-top:0;">Correo para notificaciones</label>
+            <input class="input-field" id="notifEmailInput" type="email" placeholder="tu@correo.com" />
+          </div>
+
+          <button class="btn-soft primary" id="saveNotifPrefsBtn" type="button" style="width:100%; margin-top:4px;">Guardar preferencias</button>
+        </div>
+      </div>
+
+      <!-- 5º Botones sueltos: Restaurar datos y Cerrar sesión -->
+      <div class="settings-bottom-actions">
+        <button class="btn-soft" id="resetDataBtn" type="button" style="width:100%;">Restaurar datos</button>
+        <button class="btn-soft danger" id="logoutBtn" type="button" style="width:100%;">Cerrar sesión</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Barra de navegación inferior (SVGs unificados) -->
+  <nav class="bottom-nav hidden" id="bottomNav">
+    <button class="nav-btn active" data-view="tareas" type="button">
+      <svg class="nav-svg" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Tareas</span>
+    </button>
+    <button class="nav-btn" data-view="programaciones" type="button">
+      <svg class="nav-svg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      <span>Programaciones</span>
+    </button>
+    <button class="nav-btn" data-view="calendario" type="button">
+      <svg class="nav-svg" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Calendario</span>
+    </button>
+    <button class="nav-btn" data-view="historial" type="button">
+      <svg class="nav-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Historial</span>
+    </button>
+    <button class="nav-btn" data-view="ajustes" type="button">
+      <svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <!-- Modal: CREAR FAMILIA DESDE AJUSTES -->
+  <div class="modal-backdrop" id="createFamilyModal">
+    <div class="modal">
+      <div class="panel-title">Crear familia</div>
+      <p class="secondary" style="margin-bottom:10px;">Una vez creada podrás invitar a quien quieras por WhatsApp o código.</p>
+      <label class="label-sm">Nombre de la familia</label>
+      <input class="input-field" id="newFamilyNameInput" type="text" placeholder="Ej. Casa, Aguacate..." maxlength="30" />
+      <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin:4px 0 10px;">
+        <input type="checkbox" id="migrateSoloDataCheck" checked />
+        <span>Traer mis bloques, tareas e historial actuales</span>
+      </label>
+      <div class="modal-actions">
+        <button class="btn-soft" id="cancelCreateFamilyBtn" type="button">Cancelar</button>
+        <button class="btn-soft primary" id="confirmCreateFamilyBtn" type="button">Crear familia</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: REGISTRO RÁPIDO -->
+  <div class="modal-backdrop" id="logModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <div class="panel-title" id="logModalTitle" style="margin:0;">Tarea</div>
+        <button class="btn-soft sm" id="logOpenEditBtn" type="button">✎ Editar</button>
+      </div>
+      <p class="secondary" id="logModalSubtitle" style="margin-bottom:10px;"></p>
+      <label class="label-sm">¿Quién lo ha hecho?</label>
+      <select class="select-field" id="logMemberSelect"></select>
+      <label class="label-sm">Notas</label>
+      <textarea class="textarea-field" id="logNotesInput" placeholder="Algodón, 30°C..."></textarea>
+      <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin:4px 0 10px;">
+        <input type="checkbox" id="logSetDefaultCheck" />
+        <span>Establecer estas notas como predeterminadas</span>
+      </label>
+      <div id="logNextInfo" class="secondary" style="background:var(--lavender-soft); padding:8px 10px; border-radius:10px; margin-bottom:10px; display:none;"></div>
+      <div class="modal-actions">
+        <button class="btn-soft" id="cancelLogBtn" type="button">Cancelar</button>
+        <button class="btn-soft primary" id="saveLogBtn" type="button">Guardar en calendario</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: elegir añadir tarea o bloque -->
+  <div class="modal-backdrop" id="chooserModal">
+    <div class="modal">
+      <div class="panel-title" style="margin-bottom:12px;">¿Qué quieres añadir?</div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn-soft lavender" id="chooseAddTaskBtn" type="button">+ Nueva tarea</button>
+        <button class="btn-soft primary" id="chooseAddBlockBtn" type="button">+ Nuevo bloque (emoji y color)</button>
+        <button class="btn-soft" id="closeChooserBtn" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: BLOQUE -->
+  <div class="modal-backdrop" id="blockModal">
+    <div class="modal">
+      <div class="panel-title" id="blockModalTitle">Nuevo bloque</div>
+      <label class="label-sm">Nombre del bloque</label>
+      <input class="input-field" id="blockTitleInput" type="text" placeholder="Ej. Cocina, Jardín..." />
+      <label class="label-sm">Emoji</label>
+      <input class="input-field" id="blockEmojiInput" type="text" placeholder="Ej. 🧺 🫧 ✨" maxlength="4" />
+      <label class="label-sm">Color pastel</label>
+      <div class="color-grid" id="blockColorGrid"></div>
+      <div class="modal-actions">
+        <button class="btn-soft danger" id="deleteBlockBtn" type="button" style="margin-right:auto; display:none;">Eliminar</button>
+        <button class="btn-soft" id="cancelBlockBtn" type="button">Cancelar</button>
+        <button class="btn-soft primary" id="saveBlockBtn" type="button">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: EDITAR TAREA -->
+  <div class="modal-backdrop" id="taskModal">
+    <div class="modal">
+      <div class="panel-title" id="taskModalTitle">Editar tarea</div>
+      <label class="label-sm">Nombre de la tarea</label>
+      <input class="input-field" id="taskTitleInput" type="text" placeholder="Ej. Poner lavadora" />
+      <label class="label-sm">Bloque</label>
+      <select class="select-field" id="taskBlockSelect"></select>
+      <label class="label-sm">Notas</label>
+      <textarea class="textarea-field" id="taskNotesInput" placeholder="Detalles predeterminados..."></textarea>
+
+      <div style="background:var(--cream); border:1px solid var(--border); border-radius:14px; padding:10px 12px; margin:10px 0;">
+        <div class="panel-title" style="font-size:14px; margin-bottom:2px;">Notificaciones <span class="secondary">(opcional)</span></div>
+        <label class="label-sm">Una vez completada, enviar aviso de:</label>
+        <select class="select-field" id="taskNextSelect"><option value="">Ninguna</option></select>
+        <label class="label-sm">Periodicidad</label>
+        <select class="select-field" id="taskRepeatSelect">
+          <option value="none">Ninguna</option>
+          <option value="daily">Todos los días</option>
+          <option value="weekly">Todas las semanas</option>
+          <option value="monthly">Todos los meses</option>
+          <option value="custom">Personalizar...</option>
+        </select>
+        <div id="customRepeatBox" style="display:none; background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:4px;">
+          <div class="label-sm" style="margin-top:0;">Se repite cada</div>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input class="input-field" id="customRepeatInterval" type="number" min="1" value="1" style="width:72px; margin-bottom:0;" />
+            <select class="select-field" id="customRepeatUnit" style="margin-bottom:0;">
+              <option value="day">día(s)</option>
+              <option value="week" selected>semana(s)</option>
+              <option value="month">mes(es)</option>
+            </select>
+          </div>
+          <div id="customWeekdaysWrap">
+            <div class="label-sm">Se repite el</div>
+            <div style="display:flex; justify-content:space-between; gap:4px;">
+              <button type="button" class="day-pill" data-day="1">L</button>
+              <button type="button" class="day-pill" data-day="2">M</button>
+              <button type="button" class="day-pill" data-day="3">X</button>
+              <button type="button" class="day-pill" data-day="4">J</button>
+              <button type="button" class="day-pill" data-day="5">V</button>
+              <button type="button" class="day-pill" data-day="6">S</button>
+              <button type="button" class="day-pill" data-day="0">D</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <label class="label-sm">Vincular con otra app</label>
+      <select class="select-field" id="taskAppSelect">
+        <option value="">Ninguna</option>
+        <option value="alexa://">Amazon Alexa</option>
+        <option value="googlehome://">Google Home</option>
+        <option value="mihome://">Xiaomi Home</option>
+        <option value="roborock://">Roborock</option>
+        <option value="custom">Otro enlace / app...</option>
+      </select>
+      <input class="input-field" id="taskActionUrlInput" type="text" placeholder="https://... o enlace de app" style="display:none;" />
+
+      <div class="modal-actions">
+        <button class="btn-soft danger" id="deleteTaskBtn" type="button" style="margin-right:auto; display:none;">Eliminar</button>
+        <button class="btn-soft" id="cancelTaskBtn" type="button">Cancelar</button>
+        <button class="btn-soft primary" id="saveTaskBtn" type="button">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: DETALLE DE EVENTO -->
+  <div class="modal-backdrop" id="eventDetailModal">
+    <div class="modal">
+      <div class="panel-title" id="evDetailTitle">Detalle</div>
+      <div id="evDetailBody" style="margin:8px 0; font-size:13.5px;"></div>
+      <div class="modal-actions">
+        <button class="btn-soft primary" id="closeEvDetailBtn" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: COLOR LOCAL DE UN MIEMBRO -->
+  <div class="modal-backdrop" id="memberColorModal">
+    <div class="modal">
+      <div class="panel-title" id="memberColorModalTitle">Color en tu calendario</div>
+      <p class="secondary" style="margin-bottom:10px;">
+        Este color solo cambia cómo ves a esta persona en tu propio dispositivo. Su nombre solo puede editarlo ella misma.
+      </p>
+      <div class="color-grid" id="memberColorGrid"></div>
+      <div class="modal-actions">
+        <button class="btn-soft" id="cancelMemberBtn" type="button">Cancelar</button>
+        <button class="btn-soft primary" id="saveMemberBtn" type="button">Guardar color</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+      createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signOut
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, arrayUnion
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDBIcmus982HV_p7eCr4isz8Pv-MTTOCTg",
+      authDomain: "home-b3c4c.firebaseapp.com",
+      projectId: "home-b3c4c",
+      storageBucket: "home-b3c4c.firebasestorage.app",
+      messagingSenderId: "615290104870",
+      appId: "1:615290104870:web:fc163a907ec45d6f580ae7",
+      measurementId: "G-Q0KTQHE2XT"
+    };
+
+    const PROD_URL = 'https://resplendent-belekoy-85029f.netlify.app/';
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const APP_NAMES = { 'alexa://': 'Alexa', 'googlehome://': 'Google Home', 'mihome://': 'Xiaomi Home', 'roborock://': 'Roborock' };
+    const PASTEL_PALETTE = [
+      { id: 'lavender', hex: '#C7CEEA' },
+      { id: 'sage', hex: '#A8D5BA' },
+      { id: 'peach', hex: '#FFD8BE' },
+      { id: 'sky', hex: '#BDE0FE' },
+      { id: 'rose', hex: '#F6C6D0' },
+      { id: 'butter', hex: '#FCE8A6' }
+    ];
+
+    const TUTORIAL_SLIDES = [
+      {
+        title: 'Tu hogar, a tu manera',
+        desc: 'Crea bloques con emoji y color y añade solo las tareas que usáis en casa.',
+        svg: `<svg width="210" height="125" viewBox="0 0 210 125" fill="none">
+          <rect x="10" y="10" width="190" height="32" rx="12" fill="#EFF1FA" stroke="#C7CEEA"/>
+          <circle cx="30" cy="26" r="8" fill="#C7CEEA"/><rect x="48" y="21" width="90" height="10" rx="5" fill="#9FA8DA"/>
+          <rect x="10" y="50" width="190" height="32" rx="12" fill="#E9F5EE" stroke="#A8D5BA"/>
+          <circle cx="30" cy="66" r="8" fill="#A8D5BA"/><rect x="48" y="61" width="110" height="10" rx="5" fill="#7AB893"/>
+          <rect x="10" y="90" width="190" height="28" rx="12" fill="#FFF3EB" stroke="#FFD8BE"/>
+          <circle cx="30" cy="104" r="7" fill="#FFD8BE"/><rect x="48" y="99" width="70" height="9" rx="4.5" fill="#E6B28D"/>
+        </svg>`
+      },
+      {
+        title: 'Ciclos y avisos automáticos',
+        desc: 'Encadena tareas o programa tareas periódicas para no olvidar nada.',
+        svg: `<svg width="210" height="125" viewBox="0 0 210 125" fill="none">
+          <rect x="8" y="42" width="54" height="40" rx="12" fill="#EFF1FA" stroke="#C7CEEA"/>
+          <rect x="78" y="42" width="54" height="40" rx="12" fill="#E9F5EE" stroke="#A8D5BA"/>
+          <rect x="148" y="42" width="54" height="40" rx="12" fill="#FDF0F3" stroke="#F6C6D0"/>
+          <path d="M64 62 H76" stroke="#7C818C" stroke-width="2" stroke-linecap="round"/>
+          <path d="M134 62 H146" stroke="#7C818C" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="35" cy="62" r="9" fill="#C7CEEA"/><circle cx="105" cy="62" r="9" fill="#A8D5BA"/><circle cx="175" cy="62" r="9" fill="#F6C6D0"/>
+        </svg>`
+      },
+      {
+        title: 'Calendario compartido con colores',
+        desc: 'Cada registro aparece en el calendario. Elige tus propios colores o añade colores personalizados.',
+        svg: `<svg width="210" height="125" viewBox="0 0 210 125" fill="none">
+          <rect x="20" y="12" width="170" height="102" rx="14" fill="#FFFFFF" stroke="#EAE6DF"/>
+          <rect x="20" y="12" width="170" height="24" rx="14" fill="#EEF6FF"/>
+          <rect x="36" y="48" width="28" height="22" rx="6" fill="#BDE0FE"/>
+          <rect x="72" y="48" width="28" height="22" rx="6" fill="#A8D5BA"/>
+          <rect x="108" y="48" width="28" height="22" rx="6" fill="#FFD8BE"/>
+          <rect x="144" y="48" width="28" height="22" rx="6" fill="#F6C6D0"/>
+          <rect x="36" y="78" width="28" height="22" rx="6" fill="#EFF1FA"/>
+          <rect x="72" y="78" width="28" height="22" rx="6" fill="#FEF9E7"/>
+          <rect x="108" y="78" width="28" height="22" rx="6" fill="#E9F5EE"/>
+        </svg>`
+      },
+      {
+        title: 'Úsala solo o crea tu familia',
+        desc: 'Empieza directamente con tu usuario y, cuando quieras, crea una familia en Ajustes e invita por WhatsApp.',
+        svg: `<svg width="210" height="125" viewBox="0 0 210 125" fill="none">
+          <circle cx="72" cy="54" r="22" fill="#BDE0FE" stroke="#fff" stroke-width="3"/>
+          <circle cx="138" cy="54" r="22" fill="#A8D5BA" stroke="#fff" stroke-width="3"/>
+          <rect x="44" y="84" width="122" height="26" rx="13" fill="#EFF1FA" stroke="#C7CEEA"/>
+          <rect x="64" y="93" width="82" height="8" rx="4" fill="#9FA8DA"/>
+        </svg>`
+      }
+    ];
+
+    const DEFAULT_NOTIF_PREFS = {
+      memberDone: true,
+      taskPending: true,
+      scheduledActive: true,
+      cycleNext: true,
+      memberJoined: true,
+      channel: 'bar',
+      email: ''
+    };
+
+    let currentUser = null;
+    let userProfile = {
+      familyId: null,
+      memberColors: {},
+      calColors: { pending: '#FFD8BE', scheduled: '#F6C6D0' },
+      seenTutorial: false,
+      notifPrefs: { ...DEFAULT_NOTIF_PREFS }
+    };
+    let familyId = null;
+    let unsubFamily = null;
+    let ignoreNextSnapshot = false;
+    let pendingInviteCode = (new URLSearchParams(window.location.search).get('invite') || '').trim().toUpperCase();
+
+    let state = {
+      name: 'HOME',
+      isSolo: true,
+      pendingNextTaskId: '',
+      memberUids: [],
+      members: {},
+      blocks: [],
+      history: []
+    };
+
+    let authMode = 'login';
+    let tutIndex = 0;
+    let calViewMode = 'month';
+    let calCursor = new Date();
+    let editingBlockId = null;
+    let editingTaskInfo = null;
+    let loggingTaskInfo = null;
+    let editingMemberUid = null;
+    let selectedBlockColor = 'lavender';
+    let selectedMemberColor = '#BDE0FE';
+
+    function showScreen(id) {
+      ['loadingScreen', 'authScreen', 'tutorialScreen', 'onboardingScreen'].forEach((s) => {
+        document.getElementById(s).classList.toggle('hidden', s !== id);
+      });
+      const isApp = id === 'appShell';
+      document.getElementById('appShell').classList.toggle('hidden', !isApp);
+      document.getElementById('bottomNav').classList.toggle('hidden', !isApp);
+    }
+
+    function setAuthError(id, msg) {
+      const el = document.getElementById(id);
+      if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function getMemberList() {
+      return Object.entries(state.members || {}).map(([uid, info]) => ({
+        uid,
+        name: info.name || 'Miembro',
+        photo: info.photo || '',
+        color: (userProfile.memberColors && userProfile.memberColors[uid]) || info.defaultColor || '#BDE0FE'
+      }));
+    }
+    function getMember(uid) {
+      return getMemberList().find((m) => m.uid === uid) || { uid, name: 'Miembro', photo: '', color: '#BDE0FE' };
+    }
+    function getMe() { return getMember(currentUser ? currentUser.uid : ''); }
+
+    // --- AUTH ---
+    document.getElementById('tabLogin').addEventListener('click', () => {
+      authMode = 'login';
+      document.getElementById('tabLogin').classList.add('active');
+      document.getElementById('tabRegister').classList.remove('active');
+      document.getElementById('authSubmitBtn').textContent = 'Entrar';
+      setAuthError('authError', '');
+    });
+    document.getElementById('tabRegister').addEventListener('click', () => {
+      authMode = 'register';
+      document.getElementById('tabRegister').classList.add('active');
+      document.getElementById('tabLogin').classList.remove('active');
+      document.getElementById('authSubmitBtn').textContent = 'Crear cuenta';
+      setAuthError('authError', '');
+    });
+
+    document.getElementById('authSubmitBtn').addEventListener('click', async () => {
+      const email = document.getElementById('authEmail').value.trim();
+      const pass = document.getElementById('authPass').value;
+      setAuthError('authError', '');
+      if (!email || pass.length < 6) { setAuthError('authError', 'Introduce un correo válido y una contraseña de al menos 6 caracteres.'); return; }
+      try {
+        if (authMode === 'login') await signInWithEmailAndPassword(auth, email, pass);
+        else await createUserWithEmailAndPassword(auth, email, pass);
+      } catch {
+        setAuthError('authError', 'No se pudo iniciar sesión. Revisa el correo y la contraseña.');
+      }
+    });
+
+    document.getElementById('googleSignInBtn').addEventListener('click', async () => {
+      setAuthError('authError', '');
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch {
+        setAuthError('authError', 'No se pudo conectar con Google. Inténtalo de nuevo.');
+      }
+    });
+
+    // --- TUTORIAL ---
+    function renderTutorial() {
+      const slide = TUTORIAL_SLIDES[tutIndex];
+      document.getElementById('tutVisual').innerHTML = slide.svg;
+      document.getElementById('tutTitle').textContent = slide.title;
+      document.getElementById('tutDesc').textContent = slide.desc;
+      document.getElementById('tutDots').innerHTML = TUTORIAL_SLIDES.map((_, i) => `<div class="tut-dot${i === tutIndex ? ' active' : ''}"></div>`).join('');
+      document.getElementById('tutNextBtn').textContent = tutIndex === TUTORIAL_SLIDES.length - 1 ? 'Empezar' : 'Siguiente';
+    }
+    async function finishTutorial() {
+      userProfile.seenTutorial = true;
+      if (currentUser) {
+        try { await setDoc(doc(db, 'users', currentUser.uid), { seenTutorial: true }, { merge: true }); } catch {}
+      }
+      if (pendingInviteCode) { await showInviteOnboarding(); }
+      else if (familyId) { subscribeFamily(familyId); }
+      else { await createSoloSpace(); }
+    }
+    document.getElementById('tutNextBtn').addEventListener('click', () => {
+      if (tutIndex < TUTORIAL_SLIDES.length - 1) { tutIndex++; renderTutorial(); }
+      else finishTutorial();
+    });
+    document.getElementById('tutSkipBtn').addEventListener('click', finishTutorial);
+
+    // --- MODO INDIVIDUAL AUTOMÁTICO ---
+    async function createSoloSpace() {
+      if (!currentUser) return;
+      const soloId = `solo_${currentUser.uid}`;
+      const nick = currentUser.displayName ? currentUser.displayName.split(' ')[0] : (currentUser.email ? currentUser.email.split('@')[0] : 'Yo');
+      const soloRef = doc(db, 'families', soloId);
+      try {
+        const snap = await getDoc(soloRef);
+        if (!snap.exists()) {
+          await setDoc(soloRef, {
+            name: 'Mi espacio',
+            isSolo: true,
+            pendingNextTaskId: '',
+            memberUids: [currentUser.uid],
+            members: {
+              [currentUser.uid]: { name: nick, photo: currentUser.photoURL || '', defaultColor: '#BDE0FE' }
+            },
+            blocks: [],
+            history: [],
+            updatedAt: Date.now()
+          });
+        }
+        userProfile.familyId = soloId;
+        familyId = soloId;
+        await setDoc(doc(db, 'users', currentUser.uid), { familyId: soloId, seenTutorial: true }, { merge: true });
+        subscribeFamily(soloId);
+      } catch {
+        setAuthError('onbError', 'No se pudo crear tu espacio inicial.');
+        showScreen('onboardingScreen');
+      }
+    }
+
+    // --- INVITACIONES ---
+    async function showInviteOnboarding() {
+      const nickInput = document.getElementById('onbNickname');
+      if (!nickInput.value && currentUser) {
+        nickInput.value = currentUser.displayName ? currentUser.displayName.split(' ')[0] : '';
+      }
+      if (pendingInviteCode) {
+        try {
+          const invSnap = await getDoc(doc(db, 'invites', pendingInviteCode));
+          if (invSnap.exists()) {
+            const inv = invSnap.data();
+            document.getElementById('onbInviteText').textContent = `Te han invitado a unirte a "${inv.familyName || 'una familia'}".`;
+            document.getElementById('onbInviteAcceptBox').classList.remove('hidden');
+          } else {
+            document.getElementById('onbInviteAcceptBox').classList.add('hidden');
+          }
+        } catch {
+          document.getElementById('onbInviteAcceptBox').classList.add('hidden');
+        }
+      }
+      setAuthError('onbError', '');
+      showScreen('onboardingScreen');
+    }
+
+    async function joinFamilyWithCode(code) {
+      const nick = document.getElementById('onbNickname').value.trim();
+      if (!nick) { setAuthError('onbError', 'Escribe tu nickname antes de continuar.'); return; }
+      const cleanCode = code.trim().toUpperCase();
+      if (!cleanCode) { setAuthError('onbError', 'Introduce un código de invitación.'); return; }
+      try {
+        const invSnap = await getDoc(doc(db, 'invites', cleanCode));
+        if (!invSnap.exists()) { setAuthError('onbError', 'Ese código de invitación no existe.'); return; }
+        const { familyId: targetFamilyId } = invSnap.data();
+        const famRef = doc(db, 'families', targetFamilyId);
+        const colorPick = PASTEL_PALETTE[Math.floor(Math.random() * PASTEL_PALETTE.length)].hex;
+        await updateDoc(famRef, {
+          memberUids: arrayUnion(currentUser.uid),
+          [`members.${currentUser.uid}`]: { name: nick, photo: currentUser.photoURL || '', defaultColor: colorPick }
+        });
+        await setDoc(doc(db, 'users', currentUser.uid), { familyId: targetFamilyId, seenTutorial: true }, { merge: true });
+        userProfile.familyId = targetFamilyId;
+        familyId = targetFamilyId;
+        window.history.replaceState({}, document.title, window.location.pathname);
+        pendingInviteCode = '';
+        subscribeFamily(familyId);
+      } catch {
+        setAuthError('onbError', 'No se pudo unir a la familia. Revisa el código e inténtalo de nuevo.');
+      }
+    }
+
+    document.getElementById('onbAcceptInviteBtn').addEventListener('click', () => joinFamilyWithCode(pendingInviteCode));
+    document.getElementById('onbStartSoloBtn').addEventListener('click', () => {
+      window.history.replaceState({}, document.title, window.location.pathname);
+      pendingInviteCode = '';
+      if (familyId) subscribeFamily(familyId);
+      else createSoloSpace();
+    });
+
+    function cleanLogout() {
+      if (unsubFamily) { unsubFamily(); unsubFamily = null; }
+      familyId = null;
+      window.history.replaceState({}, document.title, window.location.pathname);
+      pendingInviteCode = '';
+      signOut(auth);
+    }
+    document.getElementById('onbLogoutBtn').addEventListener('click', cleanLogout);
+    document.getElementById('logoutBtn').addEventListener('click', cleanLogout);
+
+    // --- SESIÓN Y SINCRONIZACIÓN ---
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        currentUser = null;
+        familyId = null;
+        if (unsubFamily) { unsubFamily(); unsubFamily = null; }
+        document.getElementById('inviteBannerAuth').classList.toggle('hidden', !pendingInviteCode);
+        showScreen('authScreen');
+        return;
+      }
+      currentUser = user;
+      try {
+        const uSnap = await getDoc(doc(db, 'users', user.uid));
+        if (uSnap.exists()) {
+          const d = uSnap.data();
+          userProfile = {
+            familyId: d.familyId || null,
+            memberColors: d.memberColors || {},
+            calColors: d.calColors || { pending: '#FFD8BE', scheduled: '#F6C6D0' },
+            seenTutorial: !!d.seenTutorial,
+            notifPrefs: { ...DEFAULT_NOTIF_PREFS, ...(d.notifPrefs || {}), email: (d.notifPrefs && d.notifPrefs.email) || user.email || '' }
+          };
+        } else {
+          userProfile = {
+            familyId: null,
+            memberColors: {},
+            calColors: { pending: '#FFD8BE', scheduled: '#F6C6D0' },
+            seenTutorial: false,
+            notifPrefs: { ...DEFAULT_NOTIF_PREFS, email: user.email || '' }
+          };
+          await setDoc(doc(db, 'users', user.uid), userProfile, { merge: true });
+        }
+      } catch {}
+
+      familyId = userProfile.familyId;
+
+      if (pendingInviteCode) {
+        await showInviteOnboarding();
+      } else if (!userProfile.seenTutorial) {
+        tutIndex = 0;
+        renderTutorial();
+        showScreen('tutorialScreen');
+      } else if (familyId) {
+        subscribeFamily(familyId);
+      } else {
+        await createSoloSpace();
+      }
+    });
+
+    function subscribeFamily(fid) {
+      if (unsubFamily) unsubFamily();
+      const famRef = doc(db, 'families', fid);
+      unsubFamily = onSnapshot(famRef, (snap) => {
+        if (!snap.exists()) {
+          familyId = null;
+          createSoloSpace();
+          return;
+        }
+        if (ignoreNextSnapshot) {
+          ignoreNextSnapshot = false;
+          return;
+        }
+        state = { name: 'HOME', isSolo: false, pendingNextTaskId: '', memberUids: [], members: {}, blocks: [], history: [], ...snap.data() };
+        showScreen('appShell');
+        renderAll();
+      }, () => {});
+    }
+
+    function saveFamilyState() {
+      if (!familyId) return false;
+      ignoreNextSnapshot = true;
+      setDoc(doc(db, 'families', familyId), { ...state, updatedAt: Date.now() }).catch(() => {});
+      return true;
+    }
+
+    function saveUserProfile() {
+      if (!currentUser) return;
+      setDoc(doc(db, 'users', currentUser.uid), userProfile, { merge: true }).catch(() => {});
+    }
+
+    // --- UTILIDADES ---
+    function toDateKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    function formatNowTime() { const d = new Date(); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+    function getTaskById(taskId) {
+      for (const b of (state.blocks || [])) { const t = b.tasks.find((x) => x.id === taskId); if (t) return { block: b, task: t }; }
+      return null;
+    }
+    function getIntervalDays(t) {
+      if (!t.repeatType || t.repeatType === 'none') return 0;
+      if (t.repeatType === 'daily') return 1;
+      if (t.repeatType === 'weekly') return 7;
+      if (t.repeatType === 'monthly') return 30;
+      const iv = Math.max(1, parseInt(t.repeatInterval || 1, 10));
+      return t.repeatUnit === 'day' ? iv : (t.repeatUnit === 'month' ? iv * 30 : iv * 7);
+    }
+    function getDaysUntilDue(t) {
+      const iv = getIntervalDays(t); if (iv <= 0) return Infinity;
+      if (!t.lastDoneAt) return 0;
+      return iv - Math.floor((Date.now() - t.lastDoneAt) / 86400000);
+    }
+    function getDaysSince(t) { return t.lastDoneAt ? Math.floor((Date.now() - t.lastDoneAt) / 86400000) : 9999; }
+    function getTaskUsageCount(taskId) { return (state.history || []).filter((h) => h.taskId === taskId).length; }
+    function repeatLabel(t) {
+      if (!t.repeatType || t.repeatType === 'none') return 'Sin periodicidad';
+      if (t.repeatType === 'daily') return 'Todos los días';
+      if (t.repeatType === 'weekly') return 'Todas las semanas';
+      if (t.repeatType === 'monthly') return 'Todos los meses';
+      return `Cada ${t.repeatInterval || 1} ${t.repeatUnit === 'day' ? 'día(s)' : t.repeatUnit === 'month' ? 'mes(es)' : 'semana(s)'}`;
+    }
+
+    function sendNotificationForTask(block, task) {
+      const prefs = userProfile.notifPrefs || DEFAULT_NOTIF_PREFS;
+      if (prefs.channel === 'email' || !prefs.cycleNext) return;
+      if (!('serviceWorker' in navigator) || !('Notification' in window) || Notification.permission !== 'granted') return;
+      navigator.serviceWorker.ready.then((reg) => {
+        if (!reg.active) return;
+        reg.active.postMessage({
+          type: 'SHOW_TASK', title: `HOME · ${block.title}`, body: `Toca ahora: ${task.name}`,
+          blockId: block.id, taskId: task.id, appUrl: task.appUrl || '', appName: APP_NAMES[task.appUrl] || (task.appUrl ? 'app' : '')
+        });
+      });
+    }
+
+    // --- TOGGLE SECCIONES ---
+    document.querySelectorAll('[data-toggle]').forEach((el) => {
+      el.addEventListener('click', () => document.getElementById(el.dataset.toggle).classList.toggle('collapsed'));
+    });
+    document.getElementById('togglePendingFilterBtn').addEventListener('click', (e) => {
+      e.stopPropagation(); document.getElementById('secPending').classList.remove('collapsed'); document.getElementById('pendingFilterBar').classList.toggle('open');
+    });
+    document.getElementById('toggleTasksFilterBtn').addEventListener('click', (e) => {
+      e.stopPropagation(); document.getElementById('secAllTasks').classList.remove('collapsed'); document.getElementById('tasksFilterBar').classList.toggle('open');
+    });
+
+    // --- 1. TAREAS ---
+    function renderPending() {
+      const container = document.getElementById('pendingList');
+      const minDays = document.getElementById('pendingAgeFilter').value === 'all' ? 0 : parseInt(document.getElementById('pendingAgeFilter').value, 10);
+      const items = [];
+      (state.blocks || []).forEach((b) => b.tasks.forEach((t) => {
+        const isChained = state.pendingNextTaskId === t.id;
+        const due = getDaysUntilDue(t);
+        if (isChained || due <= 0) {
+          if (minDays > 0 && !isChained && getDaysSince(t) < minDays) return;
+          items.push({ block: b, task: t, isChained, due });
+        }
+      }));
+      if (!items.length) {
+        container.innerHTML = `<div class="empty-msg">${(state.blocks || []).length ? 'Todo hecho, ¡te mereces descansar!' : 'Aún no tienes tareas. Pulsa «+ Añadir tarea o bloque» abajo para empezar.'}</div>`;
+        return;
+      }
+      container.innerHTML = '';
+      items.sort((a, b) => (b.isChained ? 1 : 0) - (a.isChained ? 1 : 0) || a.due - b.due);
+      items.forEach(({ block, task, isChained, due }) => {
+        const row = document.createElement('div');
+        row.className = `task-pill-row ${block.color || 'lavender'}`;
+        row.innerHTML = `<div class="task-pill-main"><div class="task-name">${task.name}</div><div class="task-sub">${block.icon} ${block.title}</div></div><span class="due-badge">${isChained ? 'Sigue ahora' : (due < 0 ? `Hace ${Math.abs(due)} d` : 'Hoy')}</span>`;
+        row.addEventListener('click', () => openLogModal(block.id, task.id));
+        container.appendChild(row);
+      });
+    }
+
+    function renderAllTasks() {
+      const container = document.getElementById('allTasksList');
+      const sortMode = document.getElementById('tasksSortSelect').value;
+      const q = document.getElementById('tasksSearchInput').value.trim().toLowerCase();
+      container.innerHTML = '';
+
+      if (sortMode === 'blocks') {
+        (state.blocks || []).forEach((block) => {
+          const tasks = block.tasks.filter((t) => !q || t.name.toLowerCase().includes(q) || block.title.toLowerCase().includes(q));
+          if (!tasks.length && q) return;
+          const card = document.createElement('div');
+          card.className = `block-card${block.collapsed ? ' collapsed' : ''}`;
+          card.innerHTML = `<div class="block-header ${block.color || 'lavender'}"><span>${block.icon} ${block.title}</span><div style="display:flex; gap:6px; align-items:center;"><button class="icon-btn" type="button">✎</button><span class="chevron">▾</span></div></div><div class="block-body"></div>`;
+          card.querySelector('.block-header').addEventListener('click', (e) => {
+            if (e.target.closest('.icon-btn')) { openBlockModal(block.id); return; }
+            block.collapsed = !block.collapsed; saveFamilyState(); renderAllTasks();
+          });
+          const body = card.querySelector('.block-body');
+          tasks.forEach((t) => {
+            const row = document.createElement('div');
+            row.className = `task-pill-row ${block.color || 'lavender'}`;
+            row.innerHTML = `<div class="task-pill-main"><div class="task-name">${t.name}</div></div><span class="secondary">›</span>`;
+            row.addEventListener('click', () => openLogModal(block.id, t.id));
+            body.appendChild(row);
+          });
+          container.appendChild(card);
+        });
+        if (!container.children.length) container.innerHTML = `<div class="empty-msg">Sin bloques creados todavía.</div>`;
+        return;
+      }
+
+      const list = [];
+      (state.blocks || []).forEach((b) => b.tasks.forEach((t) => {
+        if (!q || t.name.toLowerCase().includes(q) || b.title.toLowerCase().includes(q)) list.push({ block: b, task: t, usage: getTaskUsageCount(t.id) });
+      }));
+      list.sort((a, b) => sortMode === 'az' ? a.task.name.localeCompare(b.task.name, 'es') : (b.usage - a.usage || a.task.name.localeCompare(b.task.name, 'es')));
+      if (!list.length) { container.innerHTML = `<div class="empty-msg">No hay tareas todavía.</div>`; return; }
+      list.forEach(({ block, task }) => {
+        const row = document.createElement('div');
+        row.className = `task-pill-row ${block.color || 'lavender'}`;
+        row.innerHTML = `<div class="task-pill-main"><div class="task-name">${task.name}</div></div><span class="secondary" style="font-size:18px;">›</span>`;
+        row.addEventListener('click', () => openLogModal(block.id, task.id));
+        container.appendChild(row);
+      });
+    }
+
+    function renderScheduled() {
+      const container = document.getElementById('scheduledList');
+      const items = [];
+      (state.blocks || []).forEach((b) => b.tasks.forEach((t) => { if (getIntervalDays(t) > 0) items.push({ block: b, task: t, due: getDaysUntilDue(t) }); }));
+      if (!items.length) { container.innerHTML = `<div class="empty-msg">No hay tareas programadas.</div>`; return; }
+      items.sort((a, b) => a.due - b.due);
+      container.innerHTML = '';
+      items.forEach(({ block, task, due }) => {
+        const row = document.createElement('div');
+        row.className = `task-pill-row ${block.color || 'lavender'}`;
+        row.innerHTML = `<div class="task-pill-main"><div class="task-name">${task.name}</div><div class="task-sub">${block.icon} ${block.title}</div></div><span class="due-badge">${due < 0 ? `Atrasada ${Math.abs(due)} d` : (due === 0 ? 'Toca hoy' : `En ${due} d`)}</span>`;
+        row.addEventListener('click', () => openLogModal(block.id, task.id));
+        container.appendChild(row);
+      });
+    }
+
+    document.getElementById('pendingAgeFilter').addEventListener('change', renderPending);
+    document.getElementById('tasksSortSelect').addEventListener('change', renderAllTasks);
+    document.getElementById('tasksSearchInput').addEventListener('input', renderAllTasks);
+
+    // --- 2. PROGRAMACIONES ---
+    function renderProgramaciones() {
+      const chainsEl = document.getElementById('progChainsContainer');
+      const nextTargets = new Set();
+      (state.blocks || []).forEach((b) => b.tasks.forEach((t) => { if (t.nextTaskId) nextTargets.add(t.nextTaskId); }));
+      const starts = [];
+      (state.blocks || []).forEach((b) => b.tasks.forEach((t) => { if (t.nextTaskId && !nextTargets.has(t.id)) starts.push({ block: b, task: t }); }));
+
+      if (!starts.length) {
+        chainsEl.innerHTML = `<div class="empty-msg">No tienes ciclos encadenados. Edita una tarea (✎) y elige qué tarea avisar al completarla.</div>`;
+      } else {
+        chainsEl.innerHTML = '';
+        starts.forEach(({ block, task }) => {
+          const steps = [];
+          let cur = { block, task };
+          const seen = new Set();
+          while (cur && !seen.has(cur.task.id)) {
+            seen.add(cur.task.id);
+            steps.push(cur);
+            cur = cur.task.nextTaskId ? getTaskById(cur.task.nextTaskId) : null;
+          }
+          const card = document.createElement('div');
+          card.className = 'chain-card';
+          card.innerHTML = `<div class="secondary">${block.icon} ${block.title} · Ciclo de ${steps.length} pasos</div><div class="chain-steps"></div>`;
+          const stepsWrap = card.querySelector('.chain-steps');
+          steps.forEach((s, idx) => {
+            const sp = document.createElement('span');
+            sp.className = 'chain-step';
+            sp.textContent = s.task.name;
+            sp.addEventListener('click', () => openTaskModal(s.block.id, s.task.id));
+            stepsWrap.appendChild(sp);
+            if (idx < steps.length - 1) {
+              const arr = document.createElement('span'); arr.className = 'secondary'; arr.textContent = '→'; stepsWrap.appendChild(arr);
+            }
+          });
+          chainsEl.appendChild(card);
+        });
+      }
+
+      const perEl = document.getElementById('progPeriodicContainer');
+      const items = [];
+      (state.blocks || []).forEach((b) => b.tasks.forEach((t) => { if (getIntervalDays(t) > 0) items.push({ block: b, task: t, due: getDaysUntilDue(t) }); }));
+      if (!items.length) { perEl.innerHTML = `<div class="empty-msg">No hay tareas programadas aún.</div>`; }
+      else {
+        items.sort((a, b) => a.due - b.due);
+        perEl.innerHTML = '';
+        items.forEach(({ block, task, due }) => {
+          const row = document.createElement('div');
+          row.className = 'row-between';
+          row.style.cursor = 'pointer';
+          row.innerHTML = `<div><div>${task.name}</div><div class="secondary">${block.icon} ${block.title} · ${repeatLabel(task)}</div></div><span class="badge">${due <= 0 ? 'Toca hoy' : `En ${due} d`}</span>`;
+          row.addEventListener('click', () => openTaskModal(block.id, task.id));
+          perEl.appendChild(row);
+        });
+      }
+    }
+
+    // --- 3. CALENDARIO ---
+    function populateCalFilters() {
+      const mSel = document.getElementById('calMemberFilter');
+      const prevM = mSel.value || 'all';
+      mSel.innerHTML = '<option value="all">Todos</option>' + getMemberList().map((m) => `<option value="${m.uid}">${m.name}</option>`).join('');
+      mSel.value = [...mSel.options].some((o) => o.value === prevM) ? prevM : 'all';
+
+      const tSel = document.getElementById('calTaskFilter');
+      const prevT = tSel.value || 'all';
+      const opts = [];
+      (state.blocks || []).forEach((b) => b.tasks.forEach((t) => opts.push(`<option value="${t.id}">${t.name}</option>`)));
+      tSel.innerHTML = '<option value="all">Todas</option>' + opts.join('');
+      tSel.value = [...tSel.options].some((o) => o.value === prevT) ? prevT : 'all';
+    }
+
+    function getCalendarEventsForDate(dateKey) {
+      const mFilter = document.getElementById('calMemberFilter').value || 'all';
+      const tFilter = document.getElementById('calTaskFilter').value || 'all';
+      const todayKey = toDateKey(new Date());
+      const events = [];
+
+      (state.history || []).forEach((h) => {
+        if (h.date !== dateKey) return;
+        if (mFilter !== 'all' && h.memberId !== mFilter) return;
+        if (tFilter !== 'all' && h.taskId !== tFilter) return;
+        const m = getMember(h.memberId);
+        events.push({ kind: 'done', title: h.taskName, color: m.color, memberName: m.name, time: h.time, note: h.note, info: `Completada por ${m.name} a las ${h.time}${h.note ? ` · ${h.note}` : ''}` });
+      });
+
+      if (mFilter === 'all') {
+        (state.blocks || []).forEach((b) => b.tasks.forEach((t) => {
+          if (tFilter !== 'all' && t.id !== tFilter) return;
+          if (state.pendingNextTaskId === t.id && dateKey === todayKey) {
+            events.push({ kind: 'pending', title: t.name, color: userProfile.calColors.pending, info: `Pendiente ahora (${b.title})` });
+          }
+          const iv = getIntervalDays(t);
+          if (iv > 0) {
+            const nextDate = new Date((t.lastDoneAt || Date.now()) + iv * 86400000);
+            if (toDateKey(nextDate) === dateKey) {
+              events.push({ kind: 'scheduled', title: t.name, color: userProfile.calColors.scheduled, info: `Programada: ${repeatLabel(t)}` });
+            }
+          }
+        }));
+      }
+      return events;
+    }
+
+    function openEventDetail(ev, dateKey) {
+      document.getElementById('evDetailTitle').textContent = ev.title;
+      document.getElementById('evDetailBody').innerHTML = `<p><strong>Fecha:</strong> ${dateKey}</p><p>${ev.info}</p>`;
+      document.getElementById('eventDetailModal').classList.add('open');
+    }
+    document.getElementById('closeEvDetailBtn').addEventListener('click', () => document.getElementById('eventDetailModal').classList.remove('open'));
+
+    function renderEventPill(ev, dateKey) {
+      const div = document.createElement('div');
+      div.className = 'cal-ev';
+      div.style.background = ev.color;
+      div.textContent = ev.title;
+      div.addEventListener('click', (e) => { e.stopPropagation(); openEventDetail(ev, dateKey); });
+      return div;
+    }
+
+    function renderCalendar() {
+      populateCalFilters();
+      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      const cont = document.getElementById('calViewContainer');
+      cont.innerHTML = '';
+
+      if (calViewMode === 'month') {
+        document.getElementById('calTitleLabel').textContent = `${months[calCursor.getMonth()]} ${calCursor.getFullYear()}`;
+        const wd = document.createElement('div'); wd.className = 'cal-weekdays'; wd.innerHTML = '<div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>'; cont.appendChild(wd);
+        const grid = document.createElement('div'); grid.className = 'cal-month-grid';
+        const y = calCursor.getFullYear(), m = calCursor.getMonth();
+        const start = (new Date(y, m, 1).getDay() + 6) % 7;
+        const days = new Date(y, m + 1, 0).getDate();
+        const todayKey = toDateKey(new Date());
+        for (let i = 0; i < start; i++) { const e = document.createElement('div'); e.className = 'cal-cell empty'; grid.appendChild(e); }
+        for (let d = 1; d <= days; d++) {
+          const dKey = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const cell = document.createElement('div');
+          cell.className = `cal-cell${dKey === todayKey ? ' today' : ''}`;
+          cell.innerHTML = `<div class="cal-cell-num">${d}</div>`;
+          getCalendarEventsForDate(dKey).forEach((ev) => cell.appendChild(renderEventPill(ev, dKey)));
+          cell.addEventListener('click', () => { calCursor = new Date(y, m, d); calViewMode = 'day'; syncCalSeg(); renderCalendar(); });
+          grid.appendChild(cell);
+        }
+        cont.appendChild(grid);
+      } else if (calViewMode === 'day') {
+        const dKey = toDateKey(calCursor);
+        document.getElementById('calTitleLabel').textContent = `${calCursor.getDate()} ${months[calCursor.getMonth()]} ${calCursor.getFullYear()}`;
+        const events = getCalendarEventsForDate(dKey);
+        for (let h = 0; h < 24; h++) {
+          const hs = String(h).padStart(2, '0');
+          const row = document.createElement('div'); row.className = 'cal-hour-row';
+          row.innerHTML = `<div class="cal-hour-label">${hs}:00</div><div class="cal-hour-events"></div>`;
+          const evWrap = row.querySelector('.cal-hour-events');
+          events.filter((e) => (e.time && e.time.startsWith(hs + ':')) || (!e.time && h === 9)).forEach((ev) => evWrap.appendChild(renderEventPill(ev, dKey)));
+          cont.appendChild(row);
+        }
+      } else if (calViewMode === 'week') {
+        const day = (calCursor.getDay() + 6) % 7;
+        const mon = new Date(calCursor); mon.setDate(calCursor.getDate() - day);
+        document.getElementById('calTitleLabel').textContent = `Semana ${mon.getDate()} ${months[mon.getMonth()].slice(0,3)}`;
+        for (let i = 0; i < 7; i++) {
+          const cur = new Date(mon); cur.setDate(mon.getDate() + i);
+          const dKey = toDateKey(cur);
+          const row = document.createElement('div'); row.className = 'row-between';
+          row.innerHTML = `<div style="min-width:65px; font-size:12.5px;">${['L','M','X','J','V','S','D'][i]} ${cur.getDate()}</div><div style="display:flex; flex-wrap:wrap; gap:4px; flex:1; justify-content:flex-end;"></div>`;
+          const evWrap = row.querySelectorAll('div')[1];
+          getCalendarEventsForDate(dKey).forEach((ev) => evWrap.appendChild(renderEventPill(ev, dKey)));
+          cont.appendChild(row);
+        }
+      } else if (calViewMode === 'year') {
+        const y = calCursor.getFullYear();
+        document.getElementById('calTitleLabel').textContent = `${y}`;
+        const yg = document.createElement('div'); yg.className = 'cal-year-grid';
+        for (let m = 0; m < 12; m++) {
+          const prefix = `${y}-${String(m + 1).padStart(2, '0')}`;
+          const count = (state.history || []).filter((h) => h.date.startsWith(prefix)).length;
+          const card = document.createElement('div'); card.className = 'cal-mini-month';
+          card.innerHTML = `<div style="font-size:12.5px;">${months[m].slice(0,3)}</div><div class="secondary">${count} reg.</div>`;
+          card.addEventListener('click', () => { calCursor = new Date(y, m, 1); calViewMode = 'month'; syncCalSeg(); renderCalendar(); });
+          yg.appendChild(card);
+        }
+        cont.appendChild(yg);
+      }
+
+      const leg = document.getElementById('calLegendBar');
+      leg.innerHTML = getMemberList().map((m) => `<div class="legend-item"><span class="legend-dot" style="background:${m.color}"></span><span>${m.name}</span></div>`).join('')
+        + `<div class="legend-item"><span class="legend-dot" style="background:${userProfile.calColors.pending}"></span><span>Pendientes</span></div>`
+        + `<div class="legend-item"><span class="legend-dot" style="background:${userProfile.calColors.scheduled}"></span><span>Programadas</span></div>`;
+    }
+
+    function syncCalSeg() { document.querySelectorAll('#calViewSwitcher button').forEach((b) => b.classList.toggle('active', b.dataset.cview === calViewMode)); }
+    document.querySelectorAll('#calViewSwitcher button').forEach((b) => b.addEventListener('click', () => { calViewMode = b.dataset.cview; syncCalSeg(); renderCalendar(); }));
+    document.getElementById('toggleCalFilterBtn').addEventListener('click', () => document.getElementById('calFilterBar').classList.toggle('open'));
+    document.getElementById('calMemberFilter').addEventListener('change', renderCalendar);
+    document.getElementById('calTaskFilter').addEventListener('change', renderCalendar);
+    document.getElementById('calPrevBtn').addEventListener('click', () => {
+      if (calViewMode === 'day') calCursor.setDate(calCursor.getDate() - 1);
+      else if (calViewMode === 'week') calCursor.setDate(calCursor.getDate() - 7);
+      else if (calViewMode === 'month') calCursor.setMonth(calCursor.getMonth() - 1);
+      else calCursor.setFullYear(calCursor.getFullYear() - 1);
+      renderCalendar();
+    });
+    document.getElementById('calNextBtn').addEventListener('click', () => {
+      if (calViewMode === 'day') calCursor.setDate(calCursor.getDate() + 1);
+      else if (calViewMode === 'week') calCursor.setDate(calCursor.getDate() + 7);
+      else if (calViewMode === 'month') calCursor.setMonth(calCursor.getMonth() + 1);
+      else calCursor.setFullYear(calCursor.getFullYear() + 1);
+      renderCalendar();
+    });
+
+    // --- 4. HISTORIAL ---
+    const histPeriod = document.getElementById('histPeriodFilter'), histMember = document.getElementById('histMemberFilter'), histBlock = document.getElementById('histBlockFilter'), histTask = document.getElementById('histTaskFilter');
+    function populateHistoryFilters() {
+      const prevM = histMember.value || 'all';
+      histMember.innerHTML = '<option value="all">Todos</option>' + getMemberList().map((m) => `<option value="${m.uid}">${m.name}</option>`).join('');
+      histMember.value = [...histMember.options].some((o) => o.value === prevM) ? prevM : 'all';
+      const prevB = histBlock.value || 'all';
+      histBlock.innerHTML = '<option value="all">Todos</option>' + (state.blocks || []).map((b) => `<option value="${b.id}">${b.icon} ${b.title}</option>`).join('');
+      histBlock.value = [...histBlock.options].some((o) => o.value === prevB) ? prevB : 'all';
+      const prevT = histTask.value || 'all';
+      const tl = [];
+      (state.blocks || []).forEach((b) => { if (histBlock.value === 'all' || histBlock.value === b.id) b.tasks.forEach((t) => tl.push(t)); });
+      histTask.innerHTML = '<option value="all">Todas</option>' + tl.map((t) => `<option value="${t.id}">${t.name}</option>`).join('');
+      histTask.value = [...histTask.options].some((o) => o.value === prevT) ? prevT : 'all';
+    }
+    function renderHistory() {
+      populateHistoryFilters();
+      const now = new Date(), y = String(now.getFullYear()), ym = `${y}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const filtered = (state.history || []).filter((h) => {
+        if (histPeriod.value === 'month' && !h.date.startsWith(ym)) return false;
+        if (histPeriod.value === 'year' && !h.date.startsWith(y)) return false;
+        if (histMember.value !== 'all' && h.memberId !== histMember.value) return false;
+        if (histBlock.value !== 'all' && h.blockId !== histBlock.value) return false;
+        if (histTask.value !== 'all' && h.taskId !== histTask.value) return false;
+        return true;
+      });
+      document.getElementById('histTotalCount').textContent = filtered.length;
+      const counts = {}; filtered.forEach((h) => { counts[h.memberId] = (counts[h.memberId] || 0) + 1; });
+      const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('histTopMember').textContent = top ? getMember(top[0]).name : '—';
+      document.getElementById('histStatsBars').innerHTML = filtered.length
+        ? getMemberList().map((m) => { const c = counts[m.uid] || 0; const pct = Math.round((c / filtered.length) * 100); return `<div class="stat-bar-wrap"><div style="display:flex; justify-content:space-between; font-size:12.5px;"><span>${m.name}</span><span class="secondary">${c} (${pct}%)</span></div><div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${pct}%; background:${m.color}"></div></div></div>`; }).join('')
+        : '<p class="secondary">No hay datos para estos filtros.</p>';
+      document.getElementById('histListContainer').innerHTML = filtered.length
+        ? filtered.slice(0, 40).map((h) => { const m = getMember(h.memberId); return `<div class="row-between"><div><div>${h.taskName}</div><div class="secondary">${h.date} · ${h.time} · ${h.blockTitle}${h.note ? ` · ${h.note}` : ''}</div></div><span class="badge" style="background:${m.color}44; border-color:${m.color};">${m.name}</span></div>`; }).join('')
+        : '<p class="secondary">Aún no hay registros.</p>';
+    }
+    [histPeriod, histMember, histBlock, histTask].forEach((el) => el.addEventListener('change', renderHistory));
+
+    // --- 5. AJUSTES ---
+    function renderFamily() {
+      const c = document.getElementById('familyListContainer'); c.innerHTML = '';
+      const isSolo = !!state.isSolo || (familyId && familyId.startsWith('solo_'));
+      document.getElementById('openCreateFamilyBtn').style.display = isSolo ? 'inline-block' : 'none';
+      document.getElementById('shareWhatsappBtn').style.display = isSolo ? 'none' : 'inline-block';
+
+      getMemberList().forEach((m) => {
+        const isMe = currentUser && m.uid === currentUser.uid;
+        const row = document.createElement('div'); row.className = 'member-row';
+        row.innerHTML = `<div class="member-info"><div class="member-avatar" style="background:${m.color}">${m.photo ? `<img src="${m.photo}" />` : m.name.charAt(0).toUpperCase()}</div><div><div>${m.name}${isMe ? ' <span class="badge">Tú</span>' : ''}</div><div class="secondary">${isMe ? 'Tu cuenta' : 'Miembro de la familia'}</div></div></div><button class="icon-btn" type="button" title="Cambiar color en tu calendario">✎</button>`;
+        row.querySelector('.icon-btn').addEventListener('click', () => openMemberColorModal(m.uid));
+        c.appendChild(row);
+      });
+    }
+
+    function renderCalColorPickers() {
+      const renderPicker = (elId, key) => {
+        const el = document.getElementById(elId); el.innerHTML = '';
+        const currentHex = (userProfile.calColors[key] || '').toUpperCase();
+        const isCustom = !PASTEL_PALETTE.some((p) => p.hex.toUpperCase() === currentHex);
+
+        PASTEL_PALETTE.forEach((p) => {
+          const d = document.createElement('div');
+          d.className = `color-dot${currentHex === p.hex.toUpperCase() ? ' selected' : ''}`;
+          d.style.background = p.hex;
+          d.addEventListener('click', () => { userProfile.calColors[key] = p.hex; saveUserProfile(); renderCalColorPickers(); renderCalendar(); });
+          el.appendChild(d);
+        });
+
+        const customWrap = document.createElement('label');
+        customWrap.className = `color-custom-btn${isCustom ? ' selected' : ''}`;
+        customWrap.title = 'Color personalizado';
+        customWrap.style.background = isCustom ? currentHex : 'var(--cream)';
+        customWrap.innerHTML = `${isCustom ? '' : '+'}<input type="color" value="${currentHex || '#C7CEEA'}" />`;
+        customWrap.querySelector('input').addEventListener('input', (e) => {
+          userProfile.calColors[key] = e.target.value;
+          saveUserProfile();
+          renderCalendar();
+        });
+        customWrap.querySelector('input').addEventListener('change', () => renderCalColorPickers());
+        el.appendChild(customWrap);
+      };
+      renderPicker('calPendingColors', 'pending');
+      renderPicker('calScheduledColors', 'scheduled');
+    }
+
+    function renderNotifPrefs() {
+      const p = { ...DEFAULT_NOTIF_PREFS, ...(userProfile.notifPrefs || {}) };
+      document.getElementById('npMemberDone').checked = !!p.memberDone;
+      document.getElementById('npTaskPending').checked = !!p.taskPending;
+      document.getElementById('npScheduledActive').checked = !!p.scheduledActive;
+      document.getElementById('npCycleNext').checked = !!p.cycleNext;
+      document.getElementById('npMemberJoined').checked = !!p.memberJoined;
+      document.getElementById('notifChannelSelect').value = p.channel || 'bar';
+      document.getElementById('notifEmailInput').value = p.email || (currentUser ? currentUser.email || '' : '');
+      document.getElementById('notifEmailWrap').classList.toggle('hidden', p.channel === 'bar');
+    }
+
+    function renderSettings() {
+      const me = getMe();
+      const prev = document.getElementById('myProfileAvatarPreview');
+      prev.style.background = me.color || '#BDE0FE';
+      prev.innerHTML = me.photo ? `<img src="${me.photo}" />` : me.name.charAt(0).toUpperCase();
+      document.getElementById('myNameInput').value = me.name;
+
+      renderCalColorPickers();
+      renderFamily();
+      renderNotifPrefs();
+
+      const el = document.getElementById('notifStatusText');
+      if (!('Notification' in window)) el.textContent = 'Estado: no soportado.';
+      else if (Notification.permission === 'granted') el.textContent = 'Estado: permitidas.';
+      else if (Notification.permission === 'denied') el.textContent = 'Estado: bloqueadas.';
+      else el.textContent = 'Estado: pendiente de permiso.';
+    }
+
+    // Desplegable de notificaciones
+    document.getElementById('toggleNotifPrefsBtn').addEventListener('click', () => {
+      const panel = document.getElementById('notifPrefsPanel');
+      panel.classList.toggle('open');
+      document.getElementById('notifPrefsChevron').textContent = panel.classList.contains('open') ? '▴' : '▾';
+    });
+    document.getElementById('notifChannelSelect').addEventListener('change', (e) => {
+      document.getElementById('notifEmailWrap').classList.toggle('hidden', e.target.value === 'bar');
+    });
+    document.getElementById('saveNotifPrefsBtn').addEventListener('click', () => {
+      const channel = document.getElementById('notifChannelSelect').value;
+      const email = document.getElementById('notifEmailInput').value.trim();
+      if ((channel === 'email' || channel === 'both') && !email) {
+        alert('Introduce un correo electrónico para recibir los avisos.');
+        return;
+      }
+      userProfile.notifPrefs = {
+        memberDone: document.getElementById('npMemberDone').checked,
+        taskPending: document.getElementById('npTaskPending').checked,
+        scheduledActive: document.getElementById('npScheduledActive').checked,
+        cycleNext: document.getElementById('npCycleNext').checked,
+        memberJoined: document.getElementById('npMemberJoined').checked,
+        channel,
+        email
+      };
+      saveUserProfile();
+      alert('Preferencias de notificaciones guardadas.');
+    });
+
+    // Crear familia desde Ajustes
+    const createFamilyModal = document.getElementById('createFamilyModal');
+    document.getElementById('openCreateFamilyBtn').addEventListener('click', () => {
+      document.getElementById('newFamilyNameInput').value = '';
+      document.getElementById('migrateSoloDataCheck').checked = true;
+      createFamilyModal.classList.add('open');
+    });
+    document.getElementById('cancelCreateFamilyBtn').addEventListener('click', () => createFamilyModal.classList.remove('open'));
+    document.getElementById('confirmCreateFamilyBtn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      const cleanName = document.getElementById('newFamilyNameInput').value.trim() || 'Mi hogar';
+      const migrate = document.getElementById('migrateSoloDataCheck').checked;
+      const newFamId = 'fam_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      const me = state.members?.[currentUser.uid] || {
+        name: currentUser.displayName ? currentUser.displayName.split(' ')[0] : 'Yo',
+        photo: currentUser.photoURL || '',
+        defaultColor: '#BDE0FE'
+      };
+      try {
+        await setDoc(doc(db, 'families', newFamId), {
+          name: cleanName,
+          isSolo: false,
+          pendingNextTaskId: migrate ? (state.pendingNextTaskId || '') : '',
+          memberUids: [currentUser.uid],
+          members: { [currentUser.uid]: me },
+          blocks: migrate ? (state.blocks || []) : [],
+          history: migrate ? (state.history || []) : [],
+          updatedAt: Date.now()
+        });
+        userProfile.familyId = newFamId;
+        familyId = newFamId;
+        await setDoc(doc(db, 'users', currentUser.uid), { familyId: newFamId }, { merge: true });
+        createFamilyModal.classList.remove('open');
+        subscribeFamily(newFamId);
+      } catch {
+        alert('No se pudo crear la familia.');
+      }
+    });
+
+    // --- MODALES ---
+    const logModal = document.getElementById('logModal');
+    function openLogModal(blockId, taskId) {
+      loggingTaskInfo = { blockId, taskId };
+      const b = state.blocks.find((x) => x.id === blockId);
+      const t = b ? b.tasks.find((x) => x.id === taskId) : null; if (!t) return;
+      document.getElementById('logModalTitle').textContent = t.name;
+      document.getElementById('logModalSubtitle').textContent = `${b.icon} ${b.title}`;
+      document.getElementById('logMemberSelect').innerHTML = getMemberList().map((m) => `<option value="${m.uid}" ${currentUser && m.uid === currentUser.uid ? 'selected' : ''}>${m.name}</option>`).join('');
+      document.getElementById('logNotesInput').value = t.defaultNote || '';
+      document.getElementById('logSetDefaultCheck').checked = false;
+      const nextBox = document.getElementById('logNextInfo');
+      if (t.nextTaskId && getTaskById(t.nextTaskId)) {
+        nextBox.style.display = 'block'; nextBox.textContent = `Al guardar, se enviará un aviso de: "${getTaskById(t.nextTaskId).task.name}"`;
+      } else nextBox.style.display = 'none';
+      logModal.classList.add('open');
+    }
+    document.getElementById('cancelLogBtn').addEventListener('click', () => logModal.classList.remove('open'));
+    document.getElementById('logOpenEditBtn').addEventListener('click', () => { if (loggingTaskInfo) { logModal.classList.remove('open'); openTaskModal(loggingTaskInfo.blockId, loggingTaskInfo.taskId); } });
+    document.getElementById('saveLogBtn').addEventListener('click', () => {
+      if (!loggingTaskInfo) return;
+      const b = state.blocks.find((x) => x.id === loggingTaskInfo.blockId);
+      const t = b ? b.tasks.find((x) => x.id === loggingTaskInfo.taskId) : null; if (!t) return;
+      const note = document.getElementById('logNotesInput').value.trim();
+      if (document.getElementById('logSetDefaultCheck').checked) t.defaultNote = note;
+      t.lastDoneAt = Date.now();
+      state.history.unshift({ id: 'h_' + Date.now(), date: toDateKey(new Date()), time: formatNowTime(), blockId: b.id, blockTitle: b.title, taskId: t.id, taskName: t.name, memberId: document.getElementById('logMemberSelect').value, note });
+      if (t.nextTaskId) { state.pendingNextTaskId = t.nextTaskId; const nxt = getTaskById(t.nextTaskId); if (nxt) sendNotificationForTask(nxt.block, nxt.task); }
+      else if (state.pendingNextTaskId === t.id) state.pendingNextTaskId = '';
+      saveFamilyState(); logModal.classList.remove('open'); renderAll();
+    });
+
+    const chooserModal = document.getElementById('chooserModal'), blockModal = document.getElementById('blockModal'), taskModal = document.getElementById('taskModal'), memberColorModal = document.getElementById('memberColorModal');
+    document.getElementById('openChooserBtn').addEventListener('click', () => chooserModal.classList.add('open'));
+    document.getElementById('closeChooserBtn').addEventListener('click', () => chooserModal.classList.remove('open'));
+    document.getElementById('chooseAddTaskBtn').addEventListener('click', () => {
+      chooserModal.classList.remove('open');
+      if (!(state.blocks || []).length) { openBlockModal(null); return; }
+      openTaskModal(null, null);
+    });
+    document.getElementById('chooseAddBlockBtn').addEventListener('click', () => { chooserModal.classList.remove('open'); openBlockModal(null); });
+
+    function openBlockModal(blockId) {
+      editingBlockId = blockId; const b = blockId ? state.blocks.find((x) => x.id === blockId) : null;
+      document.getElementById('blockModalTitle').textContent = b ? 'Editar bloque' : 'Nuevo bloque';
+      document.getElementById('blockTitleInput').value = b ? b.title : '';
+      document.getElementById('blockEmojiInput').value = b ? b.icon : '📌';
+      selectedBlockColor = b ? b.color : 'lavender';
+      document.getElementById('deleteBlockBtn').style.display = b ? 'inline-block' : 'none';
+      const grid = document.getElementById('blockColorGrid'); grid.innerHTML = '';
+      PASTEL_PALETTE.forEach((p) => { const d = document.createElement('div'); d.className = `color-dot${selectedBlockColor === p.id ? ' selected' : ''}`; d.style.background = p.hex; d.addEventListener('click', () => { selectedBlockColor = p.id; grid.querySelectorAll('.color-dot').forEach((x) => x.classList.remove('selected')); d.classList.add('selected'); }); grid.appendChild(d); });
+      blockModal.classList.add('open');
+    }
+    document.getElementById('cancelBlockBtn').addEventListener('click', () => blockModal.classList.remove('open'));
+    document.getElementById('saveBlockBtn').addEventListener('click', () => {
+      const title = document.getElementById('blockTitleInput').value.trim(); if (!title) return;
+      const icon = document.getElementById('blockEmojiInput').value.trim() || '📌';
+      if (editingBlockId) { const b = state.blocks.find((x) => x.id === editingBlockId); if (b) { b.title = title; b.icon = icon; b.color = selectedBlockColor; } }
+      else state.blocks.push({ id: 'b_' + Date.now(), title, icon, color: selectedBlockColor, collapsed: false, tasks: [] });
+      saveFamilyState(); renderAll(); blockModal.classList.remove('open');
+    });
+    document.getElementById('deleteBlockBtn').addEventListener('click', () => { if (!editingBlockId || !confirm('¿Eliminar este bloque?')) return; state.blocks = state.blocks.filter((x) => x.id !== editingBlockId); saveFamilyState(); renderAll(); blockModal.classList.remove('open'); });
+
+    const repeatSel = document.getElementById('taskRepeatSelect'), customBox = document.getElementById('customRepeatBox'), weekdaysWrap = document.getElementById('customWeekdaysWrap'), unitSel = document.getElementById('customRepeatUnit'), appSel = document.getElementById('taskAppSelect'), actionUrlInput = document.getElementById('taskActionUrlInput');
+    repeatSel.addEventListener('change', () => { customBox.style.display = repeatSel.value === 'custom' ? 'block' : 'none'; });
+    unitSel.addEventListener('change', () => { weekdaysWrap.style.display = unitSel.value === 'week' ? 'block' : 'none'; });
+    document.querySelectorAll('.day-pill').forEach((btn) => btn.addEventListener('click', () => btn.classList.toggle('selected')));
+    appSel.addEventListener('change', () => { if (appSel.value === 'custom') { actionUrlInput.style.display = 'block'; actionUrlInput.value = ''; } else { actionUrlInput.style.display = 'none'; actionUrlInput.value = appSel.value; } });
+
+    function openTaskModal(blockId, taskId) {
+      editingTaskInfo = taskId ? { blockId, taskId } : null;
+      const bSel = document.getElementById('taskBlockSelect'); bSel.innerHTML = state.blocks.map((b) => `<option value="${b.id}">${b.icon} ${b.title}</option>`).join('');
+      const nSel = document.getElementById('taskNextSelect'); const all = []; state.blocks.forEach((b) => b.tasks.forEach((t) => { if (t.id !== taskId) all.push({ b, t }); }));
+      nSel.innerHTML = '<option value="">Ninguna</option>' + all.map((x) => `<option value="${x.t.id}">${x.b.title}: ${x.t.name}</option>`).join('');
+      let task = null; if (blockId && taskId) { const b = state.blocks.find((x) => x.id === blockId); if (b) task = b.tasks.find((x) => x.id === taskId); }
+      document.getElementById('taskModalTitle').textContent = task ? 'Editar tarea' : 'Nueva tarea';
+      document.getElementById('taskTitleInput').value = task ? task.name : '';
+      bSel.value = blockId || (state.blocks[0] ? state.blocks[0].id : '');
+      document.getElementById('taskNotesInput').value = task ? (task.defaultNote || '') : '';
+      nSel.value = task ? (task.nextTaskId || '') : '';
+      repeatSel.value = task ? (task.repeatType || 'none') : 'none';
+      customBox.style.display = repeatSel.value === 'custom' ? 'block' : 'none';
+      document.getElementById('customRepeatInterval').value = task ? (task.repeatInterval || 1) : 1;
+      unitSel.value = task ? (task.repeatUnit || 'week') : 'week';
+      weekdaysWrap.style.display = unitSel.value === 'week' ? 'block' : 'none';
+      document.querySelectorAll('.day-pill').forEach((btn) => btn.classList.toggle('selected', !!(task && Array.isArray(task.repeatDays) && task.repeatDays.includes(parseInt(btn.dataset.day, 10)))));
+      const u = task ? (task.appUrl || '') : '';
+      if (!u || APP_NAMES[u]) { appSel.value = u; actionUrlInput.style.display = 'none'; actionUrlInput.value = u; } else { appSel.value = 'custom'; actionUrlInput.style.display = 'block'; actionUrlInput.value = u; }
+      document.getElementById('deleteTaskBtn').style.display = task ? 'inline-block' : 'none';
+      taskModal.classList.add('open');
+    }
+    document.getElementById('cancelTaskBtn').addEventListener('click', () => taskModal.classList.remove('open'));
+    document.getElementById('saveTaskBtn').addEventListener('click', () => {
+      const name = document.getElementById('taskTitleInput').value.trim(); const targetBlock = state.blocks.find((x) => x.id === document.getElementById('taskBlockSelect').value); if (!name || !targetBlock) return;
+      const data = { name, defaultNote: document.getElementById('taskNotesInput').value.trim(), nextTaskId: document.getElementById('taskNextSelect').value, repeatType: repeatSel.value, repeatInterval: Math.max(1, parseInt(document.getElementById('customRepeatInterval').value || '1', 10)), repeatUnit: unitSel.value, repeatDays: [...document.querySelectorAll('.day-pill.selected')].map((b) => parseInt(b.dataset.day, 10)), appUrl: appSel.value === 'custom' ? actionUrlInput.value.trim() : appSel.value };
+      if (editingTaskInfo) { const oldB = state.blocks.find((x) => x.id === editingTaskInfo.blockId); const idx = oldB ? oldB.tasks.findIndex((t) => t.id === editingTaskInfo.taskId) : -1; if (idx !== -1) { const upd = { ...oldB.tasks[idx], ...data }; if (oldB.id === targetBlock.id) oldB.tasks[idx] = upd; else { oldB.tasks.splice(idx, 1); targetBlock.tasks.push(upd); } } }
+      else targetBlock.tasks.push({ id: 't_' + Date.now(), lastDoneAt: null, ...data });
+      saveFamilyState(); renderAll(); taskModal.classList.remove('open');
+    });
+    document.getElementById('deleteTaskBtn').addEventListener('click', () => { if (!editingTaskInfo || !confirm('¿Eliminar tarea?')) return; const b = state.blocks.find((x) => x.id === editingTaskInfo.blockId); if (b) b.tasks = b.tasks.filter((t) => t.id !== editingTaskInfo.taskId); saveFamilyState(); renderAll(); taskModal.classList.remove('open'); });
+
+    // Color local de miembro
+    function openMemberColorModal(uid) {
+      editingMemberUid = uid;
+      const m = getMember(uid);
+      document.getElementById('memberColorModalTitle').textContent = `Color de ${m.name}`;
+      selectedMemberColor = m.color || '#BDE0FE';
+      const g = document.getElementById('memberColorGrid'); g.innerHTML = '';
+      PASTEL_PALETTE.forEach((p) => {
+        const d = document.createElement('div');
+        d.className = `color-dot${selectedMemberColor.toUpperCase() === p.hex.toUpperCase() ? ' selected' : ''}`;
+        d.style.background = p.hex;
+        d.addEventListener('click', () => { selectedMemberColor = p.hex; g.querySelectorAll('.color-dot').forEach((x) => x.classList.remove('selected')); d.classList.add('selected'); });
+        g.appendChild(d);
+      });
+      memberColorModal.classList.add('open');
+    }
+    document.getElementById('cancelMemberBtn').addEventListener('click', () => memberColorModal.classList.remove('open'));
+    document.getElementById('saveMemberBtn').addEventListener('click', () => {
+      if (!editingMemberUid) return;
+      userProfile.memberColors = userProfile.memberColors || {};
+      userProfile.memberColors[editingMemberUid] = selectedMemberColor;
+      saveUserProfile();
+      renderAll();
+      memberColorModal.classList.remove('open');
+    });
+
+    // Solo el propio usuario edita su nickname y foto (aunque entre con Google)
+    document.getElementById('saveMyProfileBtn').addEventListener('click', () => {
+      if (!currentUser) return;
+      const n = document.getElementById('myNameInput').value.trim();
+      if (!n) return;
+      state.members[currentUser.uid] = { ...(state.members[currentUser.uid] || {}), name: n };
+      saveFamilyState(); renderAll(); alert('Perfil guardado.');
+    });
+    document.getElementById('myPhotoInput').addEventListener('change', (e) => {
+      const f = e.target.files[0]; if (!f || !currentUser) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas'); c.width = 160; c.height = 160;
+          c.getContext('2d').drawImage(img, 0, 0, 160, 160);
+          state.members[currentUser.uid] = { ...(state.members[currentUser.uid] || {}), photo: c.toDataURL('image/jpeg', 0.72) };
+          saveFamilyState(); renderSettings();
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    });
+    document.getElementById('removeMyPhotoBtn').addEventListener('click', () => {
+      if (!currentUser) return;
+      state.members[currentUser.uid] = { ...(state.members[currentUser.uid] || {}), photo: '' };
+      saveFamilyState(); renderSettings();
+    });
+
+    // Generar invitación real y abrir WhatsApp sin bloqueo
+    document.getElementById('shareWhatsappBtn').addEventListener('click', async () => {
+      if (!familyId) return;
+      const code = Math.random().toString(36).slice(2, 8).toUpperCase();
+      const link = `${PROD_URL}?invite=${code}`;
+      const msg = `Únete a mi familia "${state.name || 'HOME'}" en HOME:\n${link}\nCódigo: ${code}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      const waTab = window.open('', '_blank');
+
+      try {
+        await setDoc(doc(db, 'invites', code), {
+          familyId,
+          familyName: state.name || 'HOME',
+          createdAt: Date.now()
+        });
+
+        const box = document.getElementById('inviteCodeBox');
+        box.innerHTML = `<div>${code}</div><a href="${waUrl}" target="_blank" rel="noopener" class="btn-soft sm primary" style="display:inline-block; margin-top:6px; text-decoration:none; letter-spacing:normal;">Abrir en WhatsApp</a>`;
+        box.style.display = 'block';
+
+        if (waTab) waTab.location.href = waUrl;
+        else window.location.href = waUrl;
+      } catch {
+        if (waTab) waTab.close();
+        alert('No se pudo crear la invitación.');
+      }
+    });
+
+    document.getElementById('enableNotifBtn').addEventListener('click', async () => {
+      if ('Notification' in window) { await Notification.requestPermission(); renderSettings(); }
+    });
+
+    // Restaurar datos a 0 (vacío)
+    document.getElementById('resetDataBtn').addEventListener('click', () => {
+      if (!confirm('¿Seguro que quieres borrar todos los bloques, tareas e historial y empezar de 0?')) return;
+      state.blocks = [];
+      state.history = [];
+      state.pendingNextTaskId = '';
+      saveFamilyState();
+      renderAll();
+      alert('Datos restaurados. La app está vacía.');
+    });
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+        document.getElementById(`view-${btn.dataset.view}`).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        if (btn.dataset.view === 'programaciones') renderProgramaciones();
+        if (btn.dataset.view === 'calendario') renderCalendar();
+        if (btn.dataset.view === 'historial') renderHistory();
+        if (btn.dataset.view === 'ajustes') renderSettings();
+      });
+    });
+
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    function renderAll() { renderPending(); renderAllTasks(); renderScheduled(); renderProgramaciones(); renderCalendar(); renderHistory(); renderSettings(); }
+  </script>
+</body>
+</html>
