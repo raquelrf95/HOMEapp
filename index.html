@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#FDFBF7" />
@@ -707,6 +707,11 @@
           <button class="btn-soft primary" id="enableNotifBtn" type="button">Permitir notificaciones</button>
         </div>
         <p class="secondary" id="notifStatusText" style="margin-top:6px;">Estado: comprobando...</p>
+          <div class="hidden" style="margin-top:10px;" id="fcmTokenBox">
+            <label class="label-sm" for="fcmTestToken">Token para enviar una prueba desde Firebase (no lo publiques)</label>
+            <textarea id="fcmTestToken" class="textarea-field" readonly></textarea>
+            <button type="button" class="btn-soft sm" id="copyFcmTokenBtn">Copiar token de prueba</button>
+          </div>
 
         <button type="button" class="notif-accordion-btn" id="toggleNotifPrefsBtn">
           <span>Elegir qué notificaciones recibir</span>
@@ -942,6 +947,9 @@
       getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, arrayUnion
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+    import { getMessaging, getToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-messaging.js";
+    // Sustituir el texto entre comillas por la clave PUBLICA VAPID de Firebase.
+    const VAPID_PUBLICA = "BAnk-dQGqfmj7DmGboM86ldBG7rkBy2J6OfWCQ-0oL7KDVuaSzcgZvFotCGnUQ9V1S9rrm8JD4vyGZvbxNODc4w";
     const firebaseConfig = {
       apiKey: "AIzaSyDBIcmus982HV_p7eCr4isz8Pv-MTTOCTg",
       authDomain: "home-b3c4c.firebaseapp.com",
@@ -952,10 +960,22 @@
       measurementId: "G-Q0KTQHE2XT"
     };
 
-    const PROD_URL = 'https://raquelf95.github.io/HOMEapp/';
+    const PROD_URL = 'https://resplendent-belekoy-85029f.netlify.app/';
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    let messaging = null;
+    isSupported().then(ok => { if (ok) { messaging = getMessaging(app);
+      onMessage(messaging, payload => {
+        const title = payload.notification?.title || 'HOME';
+        const body = payload.notification?.body || 'Tienes un recordatorio';
+        // En primer plano avisamos dentro de HOME para no duplicar notificaciones.
+        console.info('Mensaje de HOME:', title, body);
+        const status = document.getElementById('notifStatusText');
+        if (status) status.textContent = `${title}: ${body}`;
+      });
+    }}).catch(console.error);
+
 
     const APP_NAMES = { 'alexa://': 'Alexa', 'googlehome://': 'Google Home', 'mihome://': 'Xiaomi Home', 'roborock://': 'Roborock' };
     const PASTEL_PALETTE = [
@@ -2039,7 +2059,7 @@
       const code = Math.random().toString(36).slice(2, 8).toUpperCase();
       const link = `${PROD_URL}?invite=${code}`;
       const msg = `Únete a mi familia "${state.name || 'HOME'}" en HOME:\n${link}\nCódigo: ${code}`;
-     const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       const waTab = window.open('', '_blank');
 
       try {
@@ -2062,9 +2082,34 @@
     });
 
     document.getElementById('enableNotifBtn').addEventListener('click', async () => {
-      if ('Notification' in window) { await Notification.requestPermission(); renderSettings(); }
+      const status = document.getElementById('notifStatusText');
+      try {
+        if (!currentUser) throw Error('Primero inicia sesión en HOME.');
+        if (!messaging) throw Error('Firebase Messaging no está disponible en este navegador.');
+        if (VAPID_PUBLICA.startsWith('PEGA_AQUI')) throw Error('Falta introducir la clave pública VAPID en index.html.');
+        if (await Notification.requestPermission() !== 'granted') throw Error('No se concedió permiso para notificaciones.');
+        const registration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+        await navigator.serviceWorker.ready;
+        const token = await getToken(messaging, { vapidKey: VAPID_PUBLICA.trim(), serviceWorkerRegistration: registration });
+        if (!token) throw Error('Firebase no devolvió un token de registro.');
+        // Guardar cada dispositivo de manera separada, sin alterar las tareas compartidas.
+        const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token));
+        const deviceId = Array.from(new Uint8Array(digest)).map(x => x.toString(16).padStart(2,'0')).join('').slice(0,32);
+        await setDoc(doc(db, 'users', currentUser.uid, 'devices', deviceId), {
+          token, updatedAt: Date.now(), platform: 'web', enabled: true
+        }, { merge: true });
+        status.textContent = 'Notificaciones registradas. Token de prueba disponible debajo.';
+        const output = document.getElementById('fcmTestToken');
+        output.value = token;
+        document.getElementById('fcmTokenBox').classList.remove('hidden');
+      } catch (error) {
+        status.textContent = 'No se pudo registrar: ' + (error?.message || String(error));
+      }
     });
 
+    document.getElementById('copyFcmTokenBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(document.getElementById('fcmTestToken').value);
+    });
     // Restaurar datos a 0 (vacío)
     document.getElementById('resetDataBtn').addEventListener('click', () => {
       if (!confirm('¿Seguro que quieres borrar todos los bloques, tareas e historial y empezar de 0?')) return;
